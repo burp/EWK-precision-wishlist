@@ -1,0 +1,126 @@
+\section{The $W$ boson mass and width}
+\label{sec:w-mass}
+
+This section is handed off to an editor team, to be written up from the
+relevant working-session material gathered on \workshopagenda.
+
+\begin{internal}
+\textbf{AI-generated draft --- not reviewed, not binding.} The material below
+was captured from the session notes as a possible starting point. The editor
+is free to discard it entirely or to build on it. It is stripped from the
+source at arXiv submission.
+
+% TODO(section owner): experimental volunteer. Material from the experimental
+% summary and the W-mass/TMD working session.
+
+\subsection{Where the uncertainty sits}
+
+As reported in the experimental summary, the dominant experimental uncertainties
+differ by observable:
+
+\begin{itemize}
+  \item \textbf{Lepton momentum scale} (electrons and muons) dominates the
+        lepton-$\pT$-based measurements, at the $10^{-4}$ level.
+  \item \textbf{Hadronic recoil calibration} dominates the $\mT$-based
+        measurements, at the $10^{-3}$ level.
+  \item Object efficiencies across phase space.
+  \item Background estimation (non-prompt, $t\bar{t}$, $Z \to \ell\ell$).
+\end{itemize}
+
+On the theory side: control of the $W$ boson $\pT$ (resummation, higher orders);
+control of the PDFs and their uncertainties, including nonperturbative effects;
+and electroweak corrections and their uncertainties.
+
+\subsection{Bringing it together}
+
+Four requirements were recorded, all of them infrastructural rather than
+physics:
+
+\begin{itemize}
+  \item large Monte Carlo samples (MC:data $\sim 5$--$10$:1) for reliable MC
+        inputs and $\mW$ variations;
+  \item a flexible framework able to deal with complicated and evolving theory
+        prescriptions;
+  \item flexible fitting tools able to deal with an ever-increasing number of
+        systematic uncertainties;
+  \item combination of results (Section~\ref{sec:combination}).
+\end{itemize}
+
+The second is worth noting explicitly: the requirement is not for a
+\emph{correct} theory prescription but for a framework that can absorb a
+\emph{changing} one. That is a different engineering target, and it is the same
+requirement that appears from the theory side as
+\wref{qcd-ew-integration}.
+
+\subsection{Standardization for future combinations}
+
+\begin{question}{mw-what-to-standardize}{Which aspects need to be standardized for future $\mW$ combinations?}
+  Three were named in the experimental summary: which experimental uncertainties
+  need to be correlated (``any?'' was the question as posed); the theory model;
+  and the PDF treatment.
+\end{question}
+
+\begin{question}{mw-correlation-across-sqrts}{What is the correlation/decorrelation model across experiments and center-of-mass energies?}
+  Posed for ATLAS, CMS, and LHCb. The associated request recorded from the
+  session: experimentalists should test how much correlated versus uncorrelated
+  TNP-related uncertainties matter between different center-of-mass energies,
+  and quantify the effect for $W^+$, $W^-$, and $Z$.
+\end{question}
+
+\begin{task}[open]{tnp-offset-uncertainties}{Quantify the effect of offset uncertainties from TNPs}
+  Including EW effects and other modeling uncertainties.
+  % TODO(section owner): deliverable.
+\end{task}
+
+\begin{question}{helicity-resummed-usefulness}{How useful are resummed predictions and an uncertainty model for helicity cross sections?}
+  Recorded as an open question from the experimental summary.
+\end{question}
+
+\subsection{The transport from $Z$ to $W$}
+
+This is treated in Section~\ref{sec:unc:transport} as part of the
+theory-uncertainty taxonomy, because it is a theory-model uncertainty rather
+than an experimental one. It is flagged here because it is, on the assessment of
+the workshop, the dominant conceptual issue for $\mW$, and because
+\lref{transport-unvalidatable} --- that the transfer model cannot be validated
+on data --- is the reason it cannot be handled by the calibration machinery that
+handles the rest of this section.
+
+\subsection{The boson $\pT$ as a fit dimension}
+\label{sec:w-mass:bosonpt}
+
+Adding the boson $\pT$ --- experimentally, the hadronic recoil $\uT$ --- as a
+fit dimension (for instance a three-dimensional fit in boson $\pT$, $\mT$, and
+lepton $\eta$) constrains the nonperturbative and matching parameters in a
+direction orthogonal to $\mW$. The logic is that of using $\eta$ or $y$ to
+constrain PDFs and luminosity: constrain the nuisance directions with a
+projection that does not carry the signal.
+
+\begin{lesson}{lepton-pt-not-orthogonal}{The lepton $\pT$ is not orthogonal to $\mW$; the boson $\pT$ is}
+  The orthogonality argument applies to the \emph{boson} $\pT$ (the hadronic
+  recoil). It does not apply to the \emph{lepton} $\pT$: the Jacobian edge is
+  precisely where the $\mW$ sensitivity lives, so a fit dimension built on the
+  lepton $\pT$ imports the signal into the constraint rather than isolating it
+  from it. Both are referred to as ``the $\pT$'' in conversation, and the
+  distinction is easy to lose.
+\end{lesson}
+
+Two practical notes recorded alongside: the pragmatic fallback of dropping the
+highest-$\pT$ bin, and the observation that inflating that bin's uncertainty is
+formally equivalent to dropping it. See \tref{boson-pt-fit-dimension}.
+
+\begin{task}[open]{boson-pt-fit-dimension}{Study the boson $\pT$ as an additional fit dimension}
+  Assess a fit differential in boson $\pT$, $\mT$, and lepton $\eta$.
+  \emph{Deliverable:} the constraint gained on the nonperturbative and matching
+  parameters, and confirmation that it is obtained without importing $\mW$
+  sensitivity.
+\end{task}
+
+\subsection{Future directions}
+
+Recorded from the experimental summary: plenty of data is available at high
+pileup, and low-pileup data is also promising for competitive transverse-mass
+based measurements of the $W$ mass and width.
+
+% TODO(section owner): the width, again, is thin. Expand or say so.
+\end{internal}

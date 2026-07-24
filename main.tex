@@ -1,14 +1,127 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
+\documentclass[letterpaper]{scrartcl}
 
-\title{EWK-precision-summary}
-\author{Tobias Neumann}
-\date{July 2026}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{doi}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+
+\usepackage{styles/notation}   % shared physics macros -- add yours there
+\usepackage{styles/wishlist}   % question / task / menu / lesson environments
+\usepackage{styles/internal}   % draft-only internal notes; `make arxiv' strips them
+
+% Paragraph spacing: set parskip=half (or parskip=full) for vertical line breaks between paragraphs
+\KOMAoptions{parskip=half}
 
 \begin{document}
 
-\maketitle
+\begin{center}{\Large \textbf{
+Electroweak Precision at the LHC: \\ Wishlists, Homework, and Tools\\
+}}\end{center}
+\begin{center}{\large
+Summary of the EWK Precision Workshop and Hackathon at the LPC,\\
+Fermilab, 6--10 July 2026\\
+}\end{center}
 
-\section{Introduction}
+% Core authors/editors listed here.
+\begin{center}
+{\large \textbf{Editors:}} \\[1ex]
+Tobias Neumann\textsuperscript{1$\star$},
+Author Two\textsuperscript{2},
+Author Three\textsuperscript{3}, $\ldots$
+\end{center}
+
+\vspace{1ex}
+
+% Participants will add their names here.
+\begin{center}
+{\large \textbf{Contributors / Workshop Participants:}} \\[1ex]
+Participant One\textsuperscript{4},
+Participant Two\textsuperscript{5},
+Participant Three\textsuperscript{6}
+\end{center}
+
+\vspace{2ex}
+
+% affiliations.
+\begin{center}
+{\bfseries 1} TODO: affiliation, city, country \\
+{\bfseries 2} TODO: affiliation, city, country \\
+{\bfseries 3} TODO: affiliation, city, country \\
+{\bfseries 4} TODO: affiliation, city, country \\
+{\bfseries 5} TODO: affiliation, city, country \\
+{\bfseries 6} TODO: affiliation, city, country \\
+\vspace{1ex}
+${}^\star$ {\small \sffamily TODO@email.address}
+\end{center}
+
+\begin{center}
+\today
+\end{center}
+
+\section*{Abstract}
+{
+\note{Tobias}{To be finalized once the full body has settled.}
+The precision program for electroweak measurements at the LHC --- the $W$ and
+$Z$ boson masses, the weak mixing angle, and the strong coupling --- is
+increasingly limited by the difficulty of assembling the theoretical and
+experimental ingredients that already exist, rather than by the data themselves.
+We summarize here the EWK Precision Workshop and Hackathon held at the LPC in
+July 2026, collecting the wishlists exchanged between the theory, PDF, and
+experimental communities alongside the open questions and homework from the
+measurement-specific working sessions on each extraction. This document is organized as
+wishlist items, questions, tasks, options, and lessons, so that a future edition
+can track progress item by item.
+}
+
+\vspace{10pt}
+\noindent\rule{\textwidth}{1pt}
+\tableofcontents
+\noindent\rule{\textwidth}{1pt}
+\vspace{10pt}
+
+% Section order follows the workshop's major working sessions.
+\input{sections/01-scope}
+\input{sections/02-theory-wishlist}
+\input{sections/03-pdf-treatment}
+\input{sections/04-pdf-wishlist}
+\input{sections/05-theory-uncertainties}
+\input{sections/06-z-mass}
+\input{sections/07-w-mass}
+\input{sections/08-mixing-angle}
+\input{sections/09-alphas}
+\input{sections/10-preservation}
+\input{sections/11-combination}
+\input{sections/12-software}
+\input{sections/13-lessons}
+\input{sections/14-living}
+\input{sections/15-conclusion}
+
+\section*{Acknowledgements}
+We thank the organisers of the LHC Electroweak Precision Workshop and Hackathon
+at the LPC, and all participants of the theory-uncertainties sessions, whose
+discussions this report records.
+
+\paragraph{Author contributions}
+% TODO(core): optional, but a good place to make the core/participant split
+% explicit and uncontroversial.
+
+\paragraph{Funding information}
+% TODO(all): each author appends their own grant numbers here.
+
+\begin{appendix}
+\input{sections/A1-glossary}
+\end{appendix}
+
+\bibliographystyle{JHEP}
+\bibliography{refs}
+
+
 
 \end{document}

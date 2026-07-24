@@ -1,0 +1,107 @@
+\section{Combination}
+\label{sec:combination}
+
+This section is handed off to an editor team, to be written up from the
+relevant working-session material gathered on \workshopagenda.
+
+\begin{internal}
+\textbf{AI-generated draft --- not reviewed, not binding.} The material below
+was captured from the session notes as a possible starting point. The editor
+is free to discard it entirely or to build on it. It is stripped from the
+source at arXiv submission.
+
+% TODO(section owner): volunteer needed. Sources: the "Scopes and Objectives for
+% the Combination of Measurements" talk, the "What ingredients must be
+% standardized before a combination becomes feasible?" session, the data-format
+% session, and the experimental summary.
+
+\subsection{Goals}
+
+Four goals for combination were recorded in the experimental summary:
+
+\begin{itemize}
+  \item evaluate compatibility between measurements;
+  \item extract the most precise estimate;
+  \item quantify compatibility with a theory;
+  \item engage with the community.
+\end{itemize}
+
+\subsection{Combination quality is bounded by what is provided}
+
+\begin{lesson}{combination-bounded-by-inputs}{The quality of a combination depends on the available resources}
+  The scale recorded in the experimental summary, from least to most capable:
+  \begin{itemize}
+    \item \textbf{paper documentation only} $\rightarrow$ emulation needed;
+    \item \textbf{post-fit covariances} $\rightarrow$ likelihood
+          reconstructible;
+    \item \textbf{unfolded distributions} $\rightarrow$ maximum flexibility;
+    \item \textbf{experimental likelihoods} $\rightarrow$ maximum sensitivity.
+  \end{itemize}
+  This scale is the concrete link between Section~\ref{sec:preservation} and
+  this one: what a measurement publishes determines the best combination anyone
+  can ever perform with it, including years later.
+\end{lesson}
+
+\begin{question}{what-should-be-provided}{What should measurements be required to provide?}
+  Recorded in the experimental summary as ``recommendations needed about what
+  should be provided?''. This report records the question and takes no position
+  on the answer (Section~\ref{sec:nongoals}).
+\end{question}
+
+\subsection{What must be standardized first}
+
+\begin{question}{combination-prerequisites}{Which ingredients must be standardized before a combination becomes feasible?}
+  This was the title of a dedicated session. The prerequisites identified across
+  the workshop, gathered here with pointers rather than restated:
+  \begin{itemize}
+    \item which theory uncertainties are common, and therefore correlated,
+          across experiments and analyses --- Section~\ref{sec:unc:standard};
+    \item how correlations should be assigned and documented ---
+          \qref{correlation-documentation};
+    \item whether a standard uncertainty breakdown can be defined that
+          facilitates future combinations --- \qref{standard-breakdown};
+    \item the PDF treatment --- Section~\ref{sec:pdf-treatment};
+    \item the data format --- \wref{common-data-format};
+    \item the lepton definition --- \lref{born-projected-needed}.
+  \end{itemize}
+\end{question}
+
+\begin{question}{correlation-documentation}{How should correlations be assigned and documented?}
+  Assigning a correlation is a modeling choice, and it is currently made
+  per-analysis and recorded, if at all, in prose.
+\end{question}
+
+\begin{question}{standard-breakdown}{Can a standard uncertainty breakdown be defined that facilitates future combinations?}
+  The direct analog of how PDF uncertainties are documented and delivered:
+  not because that machinery is ideal, but because it demonstrates that a
+  program-independent, combinable uncertainty description is achievable in
+  practice. See Section~\ref{sec:unc:standard}.
+\end{question}
+
+\subsection{Existing combination efforts}
+
+% TODO(section owner): both of these had talks. Write them up.
+
+\begin{itemize}
+  \item \textbf{The LHC mixing-angle combination} ---
+        Section~\ref{sec:mixing-angle}.
+  \item \textbf{A $Z$-$\pT$-based $\as$ combination} ---
+        Section~\ref{sec:alphas}.
+\end{itemize}
+
+\begin{menu}{envelope-vs-prescription}{Envelope or prescription}
+  Two qualitatively different objects are both sometimes called
+  ``standardization'', and conflating them accounts for some of the difficulty:
+  \begin{itemize}
+    \item an \textbf{envelope} --- a range constructed to cover a set of
+          predictions. Requires no agreement on mechanism; tends toward a
+          conservatism that is hard to interpret and cannot be correlated.
+    \item a \textbf{prescription} --- an agreed description of the sources
+          themselves. This is what combination requires, and it requires
+          agreement that does not currently exist.
+  \end{itemize}
+  These have different prerequisites, failure modes, and timescales. Which is
+  being attempted is worth settling explicitly and early in any effort that
+  takes this on.
+\end{menu}
+\end{internal}

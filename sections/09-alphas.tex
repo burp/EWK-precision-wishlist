@@ -1,0 +1,157 @@
+\section{$\as$ from the $Z$ $\pT$ spectrum}
+\label{sec:alphas}
+
+This section is handed off to an editor team, to be written up from the
+relevant working-session material gathered on \workshopagenda.
+
+\begin{internal}
+\textbf{AI-generated draft --- not reviewed, not binding.} The material below
+was captured from the session notes as a possible starting point. The editor
+is free to discard it entirely or to build on it. It is stripped from the
+source at arXiv submission.
+
+% TODO(section owner): this section has good source material (a dedicated public
+% discussion session with notes, plus the experimental summary and its backup
+% slides). It mostly needs tightening, not new content.
+
+\subsection{Context}
+
+$\as$ is the least precisely known coupling of the Standard Model, and collider
+measurements have largely relied on jets. Vector-boson spectra promise
+unprecedented precision at hadron colliders, with excellent experimental
+precision in dilepton final states. What that precision requires from theory,
+as reported in the experimental summary:
+
+\begin{itemize}
+  \item PDFs;
+  \item reliable missing-higher-order uncertainties --- with TNPs for
+        fixed-order predictions raised as a question rather than a solution
+        (Section~\ref{sec:unc:standard});
+  \item nonperturbative models, possibly with lattice constraints, and their
+        correlations;
+  \item heavy-flavor effects.
+\end{itemize}
+
+\begin{lesson}{primary-ask-is-the-measurement}{The primary theory ask of the experiments is simply the $Z$ $\pT$ measurement}
+  Recorded from the discussion session: the primary goal, per the theorists, is
+  for the experimentalists to produce the $Z$ $\pT$ measurement. It is worth
+  recording that the headline request in this direction is not for new
+  machinery.
+\end{lesson}
+
+\subsection{Observable and binning}
+
+\begin{question}{phistar-measurement}{What are the theoretical and measurement-design concerns for a $\phi^*$-based measurement?}
+  Posed in the discussion session from the experimental side. Two concerns were
+  recorded in response: whether $\qT$ must be cut off or the measurement made
+  differential; and that (some) angular-coefficient dependence is still present
+  (Section~\ref{sec:unc:ai}).
+\end{question}
+
+\begin{menu}{chebyshev-basis}{Chebyshev polynomials as an alternative basis to bins}
+  Raised as an alternative to binning the spectrum.
+  % TODO(section owner): consequences. This was noted in one line and deserves
+  % either a proper entry or removal.
+\end{menu}
+
+\subsection{Fitting infrastructure}
+
+The $\as$\,+\,PDF determination was described as slow, and much of the session
+concerned how to make it tractable.
+
+\begin{menu}{alphas-fit-infrastructure}{Routes to a simultaneous $\as$ and PDF fit}
+  \begin{itemize}
+    \item \code{SCETlib} in \code{xFitter}: can it be brute-forced on the fly
+          during minimization, and will it interface with PDFs? \code{SCETlib}
+          can be run with ``live integrations'' --- beam functions and so on ---
+          on the fly.
+    \item \code{xFitter}/\code{Colibri}\,+\,grids as an alternative: resummation
+          calculations are not available in grids; the fixed-order parts are the
+          bottleneck and would have to be gridded first, after which resummation
+          could be run on top. Recomputing beam functions on the fly is
+          currently not optimized for speed in \code{SCETlib}, though the
+          integration can be reorganized.
+    \item \code{Colibri} as an alternative to \code{xFitter}: could be made to
+          work through the grids with some development, and is differentiable,
+          modern, and fast.
+  \end{itemize}
+  Reported from the session: a fit with \code{xFitter} interfaced to
+  \code{fastNLO} grids takes of order hours.
+\end{menu}
+
+\begin{wish}[$\as$]{differentiable-scetlib}{A differentiable \code{SCETlib}}
+  \analysislimit{Needed for ``proper'' fits. Several discussions concerned how
+    to perform the fits accurately, and gradients are the enabling piece.}
+  \implementationlimit{Demanding that \code{SCETlib} be rewritten from scratch
+    differentiably was assessed as unlikely to happen. The open questions are
+    what can be made differentiable via autodiff, what is most impactful, and
+    how to split the labor to make it incremental. See \qref{autodiff-scope}
+    and how it fits into the \code{SCETlib} software stack.}
+\end{wish}
+
+\begin{question}{autodiff-scope}{Which parts of a resummation code can be made differentiable incrementally, and which matter most?}
+  The framing recorded from the session: rather than a rewrite, identify what
+  can be made differentiable via autodiff and split the labor so that progress
+  is incremental.
+\end{question}
+
+\begin{wish}[$\as$, PDFs]{scetlib-nonfactorization}{Address the non-factorization of \code{SCETlib} NP parameters}
+  \analysislimit{% TODO(section owner): this was a hackathon topic with a
+    % dedicated contribution -- "Non-factorization of SCETlib NP parameters and
+    % the need for differentiable SCETlib/DYTurbo". Record what was found.
+  }
+  \implementationlimit{% TODO(section owner).
+  }
+\end{wish}
+
+\subsection{Fixed order at N$^3$LO}
+
+Reported from the session: N$^3$LO predictions have been found computationally
+very expensive, almost intractable at the precision required.
+
+\begin{itemize}
+  \item Testing with \code{NNLOjet} was proposed, along with the question of
+        whether benchmarks exist between programs such as \code{NNLOjet} and
+        \code{CuTe-MCFM}.
+  \item Recent development on workflow managers (\code{dokan}, \code{law}) could
+        help; the two are noted to be in frequent contact.
+  \item \code{fastNLO}/\code{law} grids have been run, and can recompute PDFs
+        and $\as$ values on the fly.
+\end{itemize}
+
+\begin{task}[open]{as3-compute-once}{Compute the $\as^3$ term once}
+  The observation from the session: \code{NNLOjet} should calculate the $\as^3$
+  term \emph{once}, since the $\as$ dependence is explicit, PDF effects are
+  negligible relative to the $\as$ and $\as^2$ terms, and those can be assumed
+  to factorize. Computation of the systematic variations should then be
+  straightforward --- run once, using the correct phase space.
+  \emph{Deliverable:} the term, in a form others can reuse. See
+  \wref{as3-usable}.
+\end{task}
+
+\subsection{Heavy quark mass effects}
+
+\begin{question}{quark-mass-uncertainty}{Is there any way to properly estimate the heavy-quark-mass uncertainty?}
+  Recorded from the session with the answer ``not clear''. One concrete handle
+  was proposed: can the experiments obtain a ratio of predictions with and
+  without quark masses from the theory side? A separate note recorded simply:
+  make the interest clear. See Section~\ref{sec:theory-wishlist}.
+\end{question}
+
+\subsection{Lattice constraints on the Collins--Soper kernel}
+
+\begin{itemize}
+  \item Current constraints neglect some things, for example correlations across
+        the lattice data.
+  \item There is an ``evolution'' of the lattice data to be used for the CS
+        kernel, and a correction for $c$/$b$ quarks.
+  \item Lattice data points and the covariance matrix for the calculations of
+        Ref.~\cite{Avkhadiev:2024mgd} are available and can be shared with
+        theory and experiment.
+\end{itemize}
+
+\begin{task}[open]{lattice-cs-kernel-correlations}{Include correlations across lattice data in the CS-kernel constraint}
+  \emph{Deliverable:} a CS-kernel constraint that uses the available covariance
+  matrix rather than neglecting it.
+\end{task}
+\end{internal}

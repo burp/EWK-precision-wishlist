@@ -1,0 +1,525 @@
+\section{Theory uncertainties}
+\label{sec:theory-uncertainties}
+
+\begin{internal}
+\textbf{AI-generated draft --- not reviewed, not binding.} The material below
+was captured from the session notes as a possible starting point. The editor
+is free to discard it entirely or to build on it. It is stripped from the
+source at arXiv submission.
+
+The discussions of theory uncertainties started from the precision of the
+data. The normalized $Z$-boson $\pT$ spectrum below $30$~GeV has been
+measured at the few-per-mille level, with statistics as the dominant
+uncertainty~\cite{ATLAS:2019zci}. Theory predictions for this spectrum
+agree with one another and describe the data: in the community benchmarking
+of the $\pT^Z$ spectrum, very different formalisms were found to agree
+remarkably well, with residual uncertainties of a few percent, an order of
+magnitude above the experimental precision, and with very different
+missing-higher-order estimates behind nearly identical central values.
+% TODO(core): cite the pT^Z benchmarking exercise; no write-up on INSPIRE
+% as of 2026-07.
+% TODO(fact-check, bead 1b6): verify the agreement/few-percent/MHOU claims
+% against the benchmark documents; currently sourced from overview-talk
+% slides 11+18 only.
+In the overview talks, one from the analysis side and one from the theory
+side, the same conclusion was drawn: the perturbative side of the field is
+mature, the dominant open problem is the separation and quantification of
+the nonperturbative, power-suppressed, and model-dependent contributions,
+and the needed deliverable is a consensus on a faithful estimate of the
+uncertainties.
+
+In this section, theory uncertainty means missing higher orders in the hard
+scattering together with the model dependence of the prediction. PDF
+uncertainties are treated separately, in Section~\ref{sec:pdf-treatment},
+since they come with machinery of their own. Whether they should be
+correlated among analyses that use the same set is an open question
+recorded for Sections~\ref{sec:pdf-treatment} and~\ref{sec:combination}.
+Theory uncertainty is often used synonymously with scale variation. At
+small $\qT$ this is insufficient in two ways: for the non-singular term,
+scale variation is switched off because its variations misbehave
+% TODO(fact-check, bead 959): "misbehave" -- the record supports only
+% "large, unphysical"; decide whether to state that here or add mechanism
+% with a citation.
+(Section~\ref{sec:unc:nlp}), and for the correlations that profiling and
+combinations require, a scale-variation recipe gives no answer at all
+(Section~\ref{sec:unc:standard}). The classification below is therefore
+organized by mechanism.
+
+\subsection{Uncertainties by mechanism}
+
+Five mechanisms cover the QCD uncertainties of the $\qT$ spectrum, each with
+its own region of impact and its own estimation practice.
+\emph{Resummation} uncertainties belong to the all-order summation of the
+Sudakov logarithms. They are estimated by varying resummation and evolution
+scales, or parameters that change the exact form of the summed logarithms,
+and they act at small and intermediate $\qT$ and vanish toward large $\qT$.
+\emph{Fixed-order} uncertainties are the renormalization- and
+factorization-scale variations and contribute over the entire spectrum.
+\emph{Matching and power corrections} connect the two regimes:
+power-suppressed terms of order $\qT^2/Q^2$ from subleading operators and
+from the expansion of the exact phase-space kinematics, estimated in
+practice by varying the matching prescription (additive against
+multiplicative schemes, transition points, damping functions), acting mainly
+in the intermediate region, where they overlap the resummation class.
+Acceptance cuts add kinematical power corrections that are linear in
+$\qT/Q$.
+% TODO(fact-check, bead aet): qualify -- a recoil prescription captures the
+% linear fiducial corrections, pushing the residual to quadratic; add cite.
+\emph{Quark-mass} effects, of order $m_q^2/\qT^2$, concentrate near
+the peak of the spectrum, at $\qT \sim m_b$. \emph{Nonperturbative} effects,
+of order $\LQCD^2/\qT^2$, cover the intrinsic transverse momentum with its
+possible flavor dependence, higher-twist corrections, and the
+regularization choices of the resummation. Their parameters are fitted to
+data and the fit uncertainty is propagated.
+
+Matching to fixed order is needed even at small $\qT$: fits that restricted
+themselves to very low $\pT$ in order to work with purely resummed
+predictions proved non-viable, and the fixed-order corrections are needed
+nearly down to $\qT = 0$ to describe the spectrum even below $10$~GeV.
+Electroweak corrections form their own class (Section~\ref{sec:unc:qed}),
+and the whole list applies again to the angular coefficients, which enter
+every analysis through its fiducial cuts (Section~\ref{sec:unc:ai}), and to
+the helicity cross sections. When asked which uncertainties matter most for
+which analysis, the sessions converged on $\mW$ and $\as$ first, and for
+both of them on the $Z$ $\pT$ spectrum and the angular coefficients as the
+objects to control.
+
+\subsection{The non-singular term}
+\label{sec:unc:nlp}
+
+At small $\qT$ the cross section separates into a resummed singular part and
+a non-singular remainder, the fixed-order difference that the resummation
+does not capture. The remainder is known to one order fewer than the
+singular part, so its absolute uncertainty is comparable.
+% TODO(fact-check, bead 8m5): verify "one order fewer" against the audio
+% (T2 [23:02]-[26:24]) and disambiguate Y-term (leading-power matching
+% remainder) vs genuine higher-power corrections throughout this paragraph.
+It carries the
+same large logarithms as the singular tower, and no resummation is known for
+it, not even at leading-logarithmic accuracy. The consequence appears at
+very small $\qT$: the resummed part is Sudakov-suppressed and smooth, while
+the remainder is not, and once the leading tower is resummed the remainder
+eventually stops being power-suppressed. Its perturbative series shows this
+directly: between roughly $5$~GeV and zero the $\order{\as}$,
+$\order{\as^2}$, and $\order{\as^3}$ terms alternate, because the same
+logarithms drive them all. The alternation became visible once the
+$\order{\as^3}$ contribution could be computed.
+
+In current practice this term is assigned no uncertainty in the region
+where it matters most. The analyses apply scale variation to the
+non-singular pieces at larger $\qT$ and switch it off at small $\qT$,
+because there the variations produce large and unphysical artifacts. The
+remaining misbehaviour is masked by phase space: the remainder is
+multiplied by a factor that vanishes as $\qT \to 0$, which hides it without
+controlling it. In the session's assessment this is the least-controlled
+item in the current uncertainty budgets, worse than the nonperturbative
+sector, which at least has a model with parameters to fit. At
+$\order{\as}$ and $\order{\as^2}$ the term does not yet carry enough
+logarithms to be dangerous outside the deepest edge of the spectrum, at
+$\qT$ of $1$--$2$~GeV. A warning comes from Higgs production, where the
+same mechanism acts: there the $\order{\as^3}$ non-singular contribution
+was seen to distort the spectrum strongly between zero and $5$~GeV.
+
+Work on mitigation is in progress. Theory nuisance parameters, parameters
+standing in for the unknown higher-order coefficients of the prediction
+(Section~\ref{sec:unc:standard}), are under construction for the
+non-singular term, and one recorded idea is a deliberately crude regulator:
+damp the term with a leading-logarithmic Sudakov factor and vary that
+factor, so that the region where scale variation is switched off at least
+carries a varied uncertainty. The usable-$\order{\as^3}$ wish of
+Section~\ref{sec:theory-wishlist} asks for the ingredient that this
+construction needs.
+
+\begin{question}{nonsingular-uncertainty}{What uncertainty should the unresummed non-singular term carry at small $\qT$?}
+  No method exists today: scale variation is switched off there for good
+  reason, no resummation of the term is known, and the nuisance-parameter
+  construction is unfinished. Even a crude bound would change the
+  small-$\qT$ uncertainty budget, in which this term currently carries no
+  uncertainty at all.
+\end{question}
+
+\subsection{The nonperturbative sector}
+\label{sec:unc:np}
+
+A fitted nonperturbative model, in practice a transverse-momentum-dependent
+(TMD) distribution or an empirical stand-in for one, absorbs more than
+nonperturbative physics. In the theory summary, three things were listed
+that an extracted model absorbs beyond the genuine hadronic input: the
+large-$\bT$ regularization prescription (such as $\bstar$), part of the
+power corrections, and the missing higher logarithmic orders of the
+baseline it was fitted with. The nonperturbative parameters cannot be
+predicted and have to come from data or from the lattice. And the three
+small-$\qT$ mechanisms are degenerate with one another: intrinsic
+transverse momentum, power corrections, and missing higher orders can
+compensate each other in a fit, and which measurements separate them is an
+open question.
+
+In the discussion, the baseline dependence was made concrete. The largest
+single dependency of an extracted set was identified as the regularization
+prescription. The heavy-flavor thresholds come next: the fits run through
+the charm and bottom thresholds, at scales of $1$--$4$~GeV, so the flavor
+treatment is part of the perturbative baseline, and estimating its effect
+by varying the thresholds gives at best a lower limit on the uncertainty.
+How much the threshold treatment shifts the extracted distributions has not
+been studied. Order dependence is visible in the fits, whose quality
+improves order by order. Whether a set extracted at one order can be used
+consistently at another has not been studied either. The framework
+differences seen in the benchmarking are absorbed into the extracted
+distributions, so using a set outside its home framework raises the
+question that the session put on record: whether the result is precise
+without being accurate.
+
+A refit is the agreed way to measure these effects. A fit including the
+matching and fixed-order pieces over the whole spectrum was reported to be
+in preparation, and the expectation stated in the session is that additions
+inside the fit range are compensated by the fitted parameters, leaving the
+predictions similar while the interpretation of the extracted object
+changes. The delivery-side asks that came out of the same discussion,
+refits with fixed order included, a repository of covariance constraints,
+and a fitting layer separated from the theory input, are recorded in
+Section~\ref{sec:theory-wishlist}.
+
+\begin{task}[open]{tmd-baseline-dependence}{Measure how the perturbative baseline shifts extracted TMDs}
+  Three probes of the same question were raised in the session, none of
+  them done so far: repeat an extraction varying only the heavy-flavor
+  threshold treatment; refit with the $\order{\as}$ and $\order{\as^2}$
+  non-singular terms included inside the existing fit range; and cross the
+  perturbative order between extraction and use. A pseudo-data closure
+  test between frameworks was suggested as part of the benchmarking exercise.
+  \emph{Deliverable:} the induced shifts in the
+  nonperturbative parameters, and their propagation to $\mW$- and
+  $\as$-type observables.
+\end{task}
+
+One object in this sector is cleaner than the rest: the Collins--Soper
+kernel, the nonperturbative part of TMD evolution, which controls how a
+distribution evolves in rapidity and thereby links measurements at
+different energies, and which carries no flavor, hadron, or $x$
+dependence. It can be extracted from data or computed on the lattice, and
+the two are in fair agreement, with room for improvement on both sides.
+Because it is universal, it is a natural object for comparing fits from
+different frameworks, and a natural candidate for the fully correlated
+piece of a $Z$-to-$W$ uncertainty model
+(Section~\ref{sec:unc:transport}). The lattice inputs, including their
+covariance information, are taken up in Section~\ref{sec:alphas}.
+
+Quark-mass effects sit at the boundary of this sector because the
+thresholds lie inside the fit region. The effects are primary, masses in
+the heavy-quark annihilation channels, and secondary, masses in loops and
+in final-state gluon splitting. When they are not included explicitly, a
+variable flavor-number scheme accounts for them at the threshold scales.
+The one analysis that quantified them at the workshop varied the charm and
+bottom thresholds in its PDF set and found a $0.6$~MeV contribution to
+$\mW$~\cite{CMS:2024lrd}, with different effects on $W$ and $Z$, which
+makes a combined $W$ and $Z$ fit more delicate. The variation gives only a
+lower limit, and what can be done beyond it is itself the open question.
+Both points are recorded in Sections~\ref{sec:theory-wishlist}
+and~\ref{sec:alphas}.
+
+\subsection{Validation, and the transport from $Z$ to $W$}
+\label{sec:unc:transport}
+
+At the precision now targeted, the data cannot validate the theory model. A
+prediction band that passes through the measured points carries almost no
+information, because whether prediction and data agree changes with the
+choice of TMD set and PDF set. Validation, as actually practised, is a full
+fit of the model to the $Z$ data followed by standard statistical tests.
+This procedure is established and has worked for the $W$-mass measurements,
+and what it establishes is goodness of fit. Agreement is necessary but not
+sufficient, because an over-constrained model, or a model with the wrong
+correlations, fits the data without being right.
+
+The failure mode was made concrete in the session. A one-parameter
+nonperturbative model whose functional form was chosen, after long tuning,
+to match the data will fit very well and report a tiny uncertainty,
+because the model has nowhere to move. The limiting case is to fix the
+central values of a fitted PDF and add one free parameter on top. Nothing
+in the fit output distinguishes this from a well-constrained measurement,
+and versions of it happen by accident whenever a fortunate functional form
+fits well. The functional form of the nonperturbative model is itself an
+uncertainty source, and no parameter covariance substitutes for it. The
+conclusion drawn in the session was that the uncertainty structure has to
+be established a priori.
+
+For the parameter extractions the requirement is even stronger: an $\as$
+determination depends directly on the shape of the spectrum, so the model
+that transfers the calibrated description to the measured observable is
+itself beyond the reach of a data test. The stated ideal, a simultaneous
+extraction of $\as$, $\mZ$, and $\mW$ (Section~\ref{sec:combination}),
+removes the last freedom to tune on data, and at that point the
+uncertainty structure can only come from first principles. From a certain
+point of view, though, the existing fits already are a simultaneous tuning
+of the model and extraction of the parameters.
+
+\begin{lesson}{transport-unvalidatable}{The $Z \to W$ transfer model cannot be validated on data}
+  Only the $Z$ side is measurable at the required precision. The transport
+  of the $\qT$ description from the $Z$ to the $W$ must therefore be
+  correct a priori, and it needs an explicit uncertainty and correlation
+  prescription in place of a validation plot.
+\end{lesson}
+
+The flavor question arises in the transport step. All current analyses
+assume a flavor-independent nonperturbative model, and a toy study with
+flavor-dependent intrinsic transverse momentum found $\mW$ shifts
+comparable to the PDF variation~\cite{Bacchetta:2018lna}. The precise $Z$
+data become usable for the $W$ through the $\pT^W/\pT^Z$ ratio. The
+radiation patterns are similar, but the framework comparisons show a
+significant discrepancy in the ratio at $\NNNLL$, and the recorded
+diagnostic question is whether this reflects the correlation model,
+nuisance parameters against scale variations, or genuine flavor
+dependence. The published CMS treatment makes its assumptions explicit:
+the Collins--Soper kernel fully correlated between $W$ and $Z$, the
+remainder of the nonperturbative model decorrelated between $W^+$, $W^-$,
+and $Z$, with a rapidity-dependent term standing in for possible $x$ and
+flavor dependence. The value of the correlation model shows up in the
+spread between analyses: the analysis that profiles its theory and PDF
+uncertainties reported a $\pT$-modeling uncertainty of
+$0.8$~MeV~\cite{CMS:2024lrd}, while one that does not profile reported
+$14$~MeV~\cite{LHCb:2021bjt}. The need stated in the session material is
+to understand the correlation pattern, especially when analyses assume the
+same underlying model, and to include the nonperturbative physics in it.
+
+\subsection{The Monte Carlo layer}
+\label{sec:unc:ps}
+
+The event generator carries every prediction into fiducial phase space,
+and in the precision analyses its own resummation is not actually used.
+The samples are reweighted to a higher-order target, so that the shower
+uncertainty underneath the reweighted observable is subsumed by the
+target. Correcting different generators to the same target also removes
+most of the residual generator dependence, which makes reweighting
+workable as a delivery channel (Section~\ref{sec:theory-wishlist}). A
+reweighting in boson $\pT$ and rapidity does not touch the
+lepton-isolation modeling, the hadronic recoil entering the transverse
+mass, or the residual transport effects that survive the data-driven
+calibrations of both, and there the shower still enters.
+
+The accuracy bookkeeping of the current setup was laid out in the overview
+material. An NNLO-accurate generator matched to a shower delivers
+$\order{\as^2}$ accuracy, for the angular coefficients too, with limited
+logarithmic accuracy for the $\pT$ spectrum itself. The analysis corrects
+the spectrum differentially to a resummed target and leaves the angular
+coefficients to the generator, validated against fixed order. Showers of
+NLO accuracy were considered important progress and not the full picture of
+what produces uncertainties. Matched N$^3$LO event generation and showers
+with higher logarithmic accuracy were recorded as open prospects. A Les
+Houches effort aims at a portrait of everything that introduces
+uncertainties into predictions, parton showers included, and is a separate
+project from the Les Houches precision wishlist cited in
+Section~\ref{sec:theory-wishlist}.
+
+\subsection{The angular coefficients}
+\label{sec:unc:ai}
+
+The angular coefficients enter every analysis through its fiducial cuts,
+and below roughly $30$~GeV they are as controllable as the spectrum: each
+$\Ai$ admits the same power expansion, with the number of logarithms at
+each order known, so that a compact parametrization of their uncertainties
+is available in the same sense as for the spectrum
+(Section~\ref{sec:unc:standard}). The discussion ranked better
+characterization of the $\Ai$ at low and medium $\pT$ above better
+uncertainties for the high-$\pT$ tails, with or without an upper cut,
+because it improves the uncertainties where the sensitivity is. Today the
+$\Ai$ carry scale-variation uncertainties, from renormalization- and
+factorization-scale variations in the NNLO generator. The $\Ai$ and the
+high-$\pT$ spectrum are the two places in the analyses still relying on
+envelopes, and whether nuisance parameters can be extended to them is an
+open question.
+
+How much the power-suppressed helicity structures matter is unsettled.
+They are multiplied by a factor that vanishes at small $\pT$, which would
+make their poor convergence less relevant. They also carry the same
+logarithms as the leading terms and converge just as badly, so a poorly
+known factor multiplied by a small one is still poorly known, and nothing
+in a real calculation is exactly zero. The corresponding wish-level item
+is recorded in Section~\ref{sec:theory-wishlist}.
+
+One concrete surprise was documented in the overview material. The
+generator's isotropic intrinsic-$\kT$ smearing modifies $A_1$ and $A_3$ at
+low boson $\pT$, because the event-by-event smearing redefines the
+Collins--Soper axes. The effect is reproduced almost exactly by smearing
+the boson $\pT$ by $2.225$~GeV. Whether it is physical is not known. The
+analysis propagates the full difference as an uncertainty, about
+$0.9$~MeV on $\mW$~\cite{CMS:2024lrd}. Both the understanding of this
+effect and the interplay between the nonperturbative model and the
+angular coefficients in general were recorded as open.
+
+Further items were recorded as open: resummed corrections to the angular
+coefficients, which would enter through the corresponding helicity cross
+section; the $\order{\as^3}$ angular coefficients, expected to be
+computationally harder still than the spectrum; and electroweak
+corrections to the coefficients (Section~\ref{sec:unc:qed}). The helicity
+cross-section fit, in which the coefficients are fitted instead of taken
+from theory, trades these uncertainties for statistical ones, and is
+treated with the $W$-mass analyses in Section~\ref{sec:w-mass}.
+
+\subsection{Electroweak corrections}
+\label{sec:unc:qed}
+
+In the electroweak summary, the validity of the approximations in use was
+mapped out. The fully factorized combination of QCD and electroweak
+corrections works near the peak of the spectrum and fails at higher $\pT$
+and at low and high invariant masses. The pole approximation works across
+the $\pT$ spectrum but undershoots the exact result by about $30\%$ in
+the high-mass region, where the exact two-loop result is needed. For the
+region of interest of the measurements discussed here, the pole
+approximation was judged more than sufficient. The bottleneck that
+remains is delivery and integration into one prediction, which is the
+subject of the corresponding wish in Section~\ref{sec:theory-wishlist}.
+
+On the analysis side, the dominant electroweak effect is final-state
+radiation (FSR), included in the nominal simulation through \code{PHOTOS}
+with higher-order corrections and pair production. The residual FSR and
+initial-state-radiation uncertainties were reported below $0.5$~MeV on
+$\mW$, and the largest electroweak uncertainty is the virtual correction,
+at about $2$~MeV~\cite{CMS:2024lrd}.
+
+The control of QED radiation from the hadronic calibration resonances was
+raised as its own question, carried over from the $Z$-mass discussions.
+The momentum-scale calibration rests on resonance decays: $J/\psi$ and
+$\Upsilon$ to muons, and $B$, $D^*$, and $K^0_S$ channels. \code{PHOTOS}
+can radiate off the hadrons in these decays, and the recorded questions
+are whether that modeling is sufficient at the target precision and
+whether hadronic form-factor effects enter. $B$-physics measurements were
+noted to run \code{PHOTOS} inside their detector simulation. The
+calibration side of the question is treated with the $Z$ mass
+(Section~\ref{sec:z-mass}).
+
+\subsection{Standardization}
+\label{sec:unc:standard}
+
+The organizing question of the theory-uncertainty sessions, as posed in
+the theory summary, was whether a common framework or standard can be
+defined for reporting, breaking down, and correlating theory
+uncertainties. The answer offered there was yes, and in fact that we have
+to, on two grounds: scale variations are insufficient, in particular for
+any type of correlation, and theory nuisance parameters are a clear
+candidate, with a slowly but steadily growing consensus behind them,
+already working well for resummation uncertainties. The homework named
+with the answer was to address the worries about over-constraining and
+potential misuse, and to extend the construction beyond resummation, to
+power corrections, fixed order, and electroweak effects. The benchmark
+comparisons quantify the starting point and record two needs: an
+understanding of how uncertainty estimates correspond between formalisms,
+and a recipe that covers the entire spectrum.
+
+The reasoning starts from what correlating an uncertainty between two
+analyses requires. Using the same program in both is a sufficient
+condition, but not a necessary one. The actual requirement identified in
+the session sits one level lower: the underlying source of uncertainty
+has to be defined independently of the program that implements it. This
+is why PDF uncertainties are unproblematic, since varying the same PDF
+set in different generators varies one source implemented in different
+codes, and the TMD nonperturbative parameters already have the same
+property. Theory nuisance parameters would extend it to the perturbative
+side: because they are actual parameters of the calculation, they
+correlate across the $\qT$ spectrum, between programs, and between
+processes, in the same way the nonperturbative parameters do. A
+standardization prescription therefore reaches all the way down to the
+tools, including the generator chain that carries the reweighting.
+
+The construction is already in use. The CMS $\mW$
+measurement~\cite{CMS:2024lrd} propagates its resummation uncertainty
+through theory nuisance parameters~\cite{Tackmann:2024kci} inside the
+profile likelihood, which gives a defined correlation model across phase
+space and between $W$ and $Z$, lets the $W$ data itself constrain the
+theory, and keeps the $W$--$Z$ correlation usable for a simultaneous fit.
+The result was reported to be stable under variations of the
+nuisance-parameter model. For $\as$, material shown in the session put an
+envelope-style estimate of the missing-higher-order uncertainty on
+$\asmZ$ at $1.7 \times 10^{-3}$, against $0.5 \times 10^{-3}$ for a
+nuisance-parameter-based estimate of the same
+contribution~\cite{Cridge:2025wwo,ATLAS:2023lhg}. The parts of the
+analyses that still use scale-variation envelopes, the high-$\pT$
+spectrum and the angular coefficients, are where the extension homework
+currently stands.
+
+How does a standard become usable? The first
+point concerns timing: the uncertainty prescription needs to be settled
+early, because a prescription challenged during review blocks a
+publication at its most expensive stage, and a central recommendation
+also settles the same argument inside a collaboration before it consumes
+analysis time. The second point concerns form: recommendations should
+name strategies and formalisms, never specific codes, and where no single
+prescription fits, a menu, with the analyses exercising their own physics
+judgment as the final step. The third is precedent: the Higgs
+cross-section working group needed years of difficult consensus-building
+to produce its recommendations, and those recommendations are compulsory
+at analysis approval today. The Electroweak Working Group has no
+comparable standing, because it was instituted without an official
+request from the experiments. The concrete resolution of the session was
+that a mandate should be written, with working-group uncertainty meetings
+planned for September. Two conditions were attached. The relevant
+experimentalists have to be in the room from the start, since a
+recommendation produced by theorists among themselves will not be
+adopted. And the endorsement is two-step: agreement in the working group
+first, adoption by the experiments' own coordination second, so that the
+experiments' scientific independence stays intact. The experimental
+summary put forward action items matching this list. This report records
+the positions and takes none of them (Section~\ref{sec:nongoals}).
+
+\subsection{The region of interest}
+\label{sec:unc:region}
+
+The region below roughly $30$~GeV combines properties that do not recur
+elsewhere in the spectrum: the separation into singular and non-singular
+contributions is still meaningful, the perturbative ingredients are known
+to very high order, and the uncertainty structure is compact enough that
+a small number of parameters can describe it. In the discussion, the
+question of where analyses should fit became the question of one number,
+the location of an upper cut.
+
+A cut near $30$~GeV was considered a sweet spot. Below it, resummed
+predictions with full correlation models exist, and the description does
+not require the $Z$+jet fixed-order machinery. The cut is not a sharp
+boundary: finite recoil resolution migrates events across it, so the
+modeling systematic the cut introduces leaks past the nominal value
+before becoming negligible some $10$~GeV above it. That boundary systematic was judged studyable with the available data,
+and preferable to the alternative it avoids: the harder, less
+controlled shape systematics of describing the excluded region directly
+with $Z$+jet fixed-order predictions. About $10\%$ of the events sit
+above such a cut; discarding them costs no statistical precision at LHC
+luminosities, where systematics rather than sample size are the limiting
+factor. A cut at $10$~GeV was considered too low: it discards the
+$10$--$30$~GeV region, while the description below $10$~GeV still needs
+every ingredient, matching included (Section~\ref{sec:unc:nlp}). The
+low-$\pT$ side has its own cost, recorded without being quantified: it
+becomes harder with pileup and with trigger constraints.
+
+The region supports a compact uncertainty model because of the same
+expansion that appears throughout this section. At $\qT/Q \sim 30/90$ the
+first power correction enters at the ten-percent level, with an
+uncertainty that is subleading by construction, the series in
+$\qT^2/Q^2$ converges, and the $\qT$ dependence and logarithmic content
+of every term are predictable, which is the property that
+parametrizations, nonperturbative and perturbative alike, rely on. Above
+the region, the cross section is a genuine function of $\qT/Q$, the
+process is $Z$ plus a jet, and the shape uncertainty is qualitatively
+different. As was pointed out in the session, its effect on an analysis
+is unknown until it is assigned a proper uncertainty.
+
+Whether power corrections matter inside the window was the sharpest
+disagreement of the session. The benchmark comparisons place their impact
+mainly in the intermediate region, from roughly $30$--$40$~GeV upward.
+Against that, even at $5$--$10$~GeV the $\order{\as}$ non-singular term is
+a few-percent effect, and a few percent is large against a resummation
+uncertainty quoted at the percent level, so it may matter inside the
+window too. No resolution was reached; \tref{tmd-baseline-dependence}
+commits to measuring the effect directly through a refit.
+
+An upper cut is not the only option. Keeping the high-$\pT$ data with
+inflated theory uncertainties is an alternative, since added phase space
+cannot hurt a fit unless the model is wrong; but an uncertainty inflated
+until the region carries no sensitivity is a cut by another name, and
+simpler just to cut. One caution applies to every choice in this section: at
+the precision targeted here, each region declared irrelevant is an untested
+assumption until an uncertainty is attached to it.
+
+Three data-side asks appear in the session material but received little
+discussion time: double-differential low-mass Drell--Yan data in $\qT$
+and rapidity, unfolded measurements published with covariance matrices,
+and TMD inputs carried in the analysis pipelines. We record them here as
+raised. The presentation and preservation of measurements is the subject
+of Section~\ref{sec:preservation}.
+
+\end{internal}

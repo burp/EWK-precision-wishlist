@@ -1,0 +1,97 @@
+\section{Scope}
+\label{sec:scope}
+
+The EWK Precision Workshop and Hackathon was held at the LPC, Fermilab, from
+6 to 10 July 2026, under the heading \emph{Towards a Unified Standard}. It
+brought together the theory and experimental communities working on the
+electroweak precision program at the LHC: the $W$ and $Z$ boson masses and
+widths, the weak mixing angle, the strong coupling, the Drell--Yan
+transverse-momentum spectrum and angular coefficients, and the parton
+distribution functions that all of them depend on. Two days of summary and
+discussion talks were followed by three days of working sessions, closing with
+a theory work plan and an experimental work plan. This report follows those
+working sessions.
+
+Much of what this community understands about its own problem is not written
+down. It lives in the heads of a modest number of people and passes from one to
+the next by conversation, so that everyone who joins reconstructs it from
+scratch. This report writes that understanding down in the form the community
+already uses to exchange it: as wishes, questions, tasks, documented options,
+and lessons. It is a 2026 snapshot, and the items carry stable identifiers so
+that a later edition can be set beside it and compared item by item.
+
+Two readers must be able to use it. A colleague who did not attend but works on
+these measurements should be able to open any section and follow it. A
+participant should be able to open the report in three years and recognize where
+things stood in July 2026. It assumes the technical vocabulary of the field and
+explains none of it, except in the glossary of Appendix~\ref{sec:glossary},
+which is aimed at readers entering the area.
+
+\label{sec:nongoals}%
+The report records what the workshop discussed and takes no position of its own.
+Where several options exist, it states the options and their known consequences,
+and leaves the choice to the reader. Where the week left a question open, it
+keeps the question. Everything substantive is a wish, a question, a task, an
+option, or a lesson, and none of these is a recommendation.
+
+The workshop itself was less restrained than the report. Several sessions, the
+experimental summary most openly, put forward recommendation-shaped items, up to
+a call to give the LHC Electroweak Working Group a clearer mandate. These are
+kept, each attributed to the session that raised it, because leaving them out
+would misrepresent the week. When the report notes that a session called for
+something, it is describing that session, not endorsing the call. Nothing set
+down here is the community's settled position.
+
+\begin{internal}
+Clear non-goals, kept sharp for whoever writes a section. The prose above states
+these positively; here they are the rule.
+\begin{itemize}
+  \item \textbf{No recommendations.} Never say which code, scheme, prescription,
+        or order to use. State the options and their consequences, and stop. If
+        a sentence reads as ``you should'', rewrite it until it reads as ``here
+        is the option and here is its consequence''.
+  \item \textbf{No software endorsement.} The Section~\ref{sec:software}
+        snapshot is self-reported by each code's authors and typeset as
+        returned. No quality judgements, no rankings; an absent feature means
+        ``not implemented'', never ``worse''. (If Section~\ref{sec:software} is
+        dropped, remove this item.)
+  \item \textbf{No agreed numbers.} No uncertainty envelopes and no correlation
+        prescriptions. Those belong to the dedicated benchmarking efforts and
+        the LHC Electroweak Working Group; this report is an input to that work,
+        not a substitute for it.
+  \item \textbf{No mandate.} The report speaks for no collaboration, working
+        group, or experiment.
+\end{itemize}
+\end{internal}
+
+\paragraph{Relation to other efforts.}
+The calculations that are still missing are collected in the Les Houches
+precision wishlist~\cite{Huss:2025nlt}, the first of the two kinds of item
+distinguished in Section~\ref{sec:theory-wishlist}. This report concentrates on
+the second kind, the use of calculations that already exist. The classification
+of uncertainty sources and the quantitative code comparisons belong to the
+$\ptZ$ benchmarking exercise\inote{TODO(core): cite the $\ptZ$ benchmarking
+exercise}. The questions and tasks collected here are a natural input to the LHC
+Electroweak Working Group, whose discussions on uncertainties are ongoing.
+
+\subsection{How to read the items}
+
+The items come in five kinds, each carrying a stable identifier preserved across
+editions:
+
+\begin{itemize}
+  \item \textbf{Wishes} (\textsf{W}) --- something the community wants, with an
+        \emph{analysis limit} (why we care, and which analyses it bounds) and an
+        \emph{implementation limit} (why we do not already have it). Where
+        known, an impact tag records which measurements it bears on.
+  \item \textbf{Questions} (\textsf{Q}) --- things the community does not know.
+  \item \textbf{Tasks} (\textsf{T}) --- things someone could do, each with a
+        status tag (\textsc{open}, \textsc{in progress}, \textsc{partially
+        done}, \textsc{done}) that a future edition can update.
+  \item \textbf{Menu entries} (\textsf{M}) --- a choice that has to be made, its
+        options, and their known consequences, stated without a preference.
+  \item \textbf{Lessons} (\textsf{L}) --- shared understanding that took effort
+        to acquire and is not written down elsewhere.
+\end{itemize}
+
+Readers are encouraged to cite individual items by their identifier.

@@ -1,0 +1,65 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/internal}[2026/07/21 v0.1 Draft-only internal notes, stripped for arXiv]
+
+% =============================================================================
+%  Internal notes -- draft-only, NOT part of the paper.
+%
+%  Content inside \begin{internal}...\end{internal}, \inote{...}, and \note{name}{comment},
+%  is for the writing team: clear non-goals, drafting instructions, reminders.
+%  It is never reader-facing text.
+%
+%    * By default (draft) it is typeset as a visibly-marked block or inline note,
+%      so nobody mistakes it for paper text.
+%    * `make arxiv' deletes every internal block, \inote, and \note from a COPY
+%      of the source before building the submission. arXiv ships the source, so
+%      hiding it in the PDF is not enough -- the strip removes it from the .tex.
+%    * \usepackage[final]{internal} also hides it in the PDF, for a quick look
+%      at the reader-facing paper without running the strip.
+%
+%  The environment name `internal' and the macro names `\inote' and `\note' are the sentinels
+%  the strip target matches on. Do not rename them without updating the Makefile.
+% =============================================================================
+
+\RequirePackage{xcolor}
+
+\newif\if@int@show \@int@showtrue
+\DeclareOption{final}{\@int@showfalse}
+\DeclareOption{draft}{\@int@showtrue}
+\ProcessOptions\relax
+
+\definecolor{intmark}{HTML}{B00020}
+
+\makeatletter
+\if@int@show
+  % ---- draft: typeset internal content, clearly marked ----------------------
+  \newenvironment{internal}{%
+    \par\addvspace{6\p@}\begingroup
+    \noindent\textcolor{intmark}{\rule{\linewidth}{0.8\p@}}\par
+    \nobreak\vskip1\p@
+    \noindent{\sffamily\bfseries\footnotesize\textcolor{intmark}{%
+      INTERNAL: not for arXiv (stripped at submission)}}\par
+    \nobreak\vskip2\p@
+    \small\noindent\ignorespaces
+  }{%
+    \par\nobreak\vskip1\p@
+    \noindent\textcolor{intmark}{\rule{\linewidth}{0.8\p@}}\par
+    \endgroup\addvspace{6\p@}%
+  }
+  \newcommand{\inote}[1]{{\sffamily\footnotesize\textcolor{intmark}{[internal: #1]}}}
+  \newcommand{\note}[2]{{\sffamily\footnotesize\textcolor{intmark}{[#1: #2]}}}
+\else
+  % ---- final: swallow internal content, for a clean reader-facing preview ---
+  \IfFileExists{comment.sty}{%
+    \RequirePackage{comment}%
+    \excludecomment{internal}%
+  }{%
+    \PackageWarning{internal}{comment.sty not found; internal blocks left
+      visible. Run `make arxiv' to strip them from the source instead.}%
+    \newenvironment{internal}{}{}%
+  }%
+  \newcommand{\inote}[1]{}
+  \newcommand{\note}[2]{}
+\fi
+\makeatother
+
+\endinput

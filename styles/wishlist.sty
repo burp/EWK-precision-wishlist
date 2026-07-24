@@ -1,0 +1,156 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/wishlist}[2026/07/15 v0.1 Item environments for the wishlist format]
+
+% The content of this paper is expressed in exactly five item types:
+%
+%   wish     - a wishlist item: what we want, why we care, why we don't have it
+%   question - something the community does not know
+%   task     - something someone could do, with a status tag
+%   menu     - an option and its consequence, stated without a preference
+%   lesson   - a piece of shared understanding
+%
+% There is deliberately no environment for a recommendation.
+%
+% Where the workshop itself put forward something recommendation-shaped, it is
+% reported as such -- attributed to the session that raised it -- and this
+% report takes no position on it. The paper reports; the workshop recommended.
+%
+% Every item takes a stable key as its first argument. Numbers renumber
+% between editions; keys do not, so keys are what make editions diffable.
+% Choose a key once and never change it: retiring a key is fine, reusing
+% one for different content is not.
+
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
+\RequirePackage{etoolbox}   % \notblank
+
+\definecolor{wlW}{HTML}{A03E1E}
+\definecolor{wlQ}{HTML}{1D3557}
+\definecolor{wlT}{HTML}{1B6F66}
+\definecolor{wlM}{HTML}{6C4F8C}
+\definecolor{wlL}{HTML}{8A5A1B}
+\definecolor{wlGrey}{HTML}{5B6672}
+
+\newcounter{wlwish}
+\newcounter{wlquestion}
+\newcounter{wltask}
+\newcounter{wlmenu}
+\newcounter{wllesson}
+\renewcommand{\thewlwish}{W\arabic{wlwish}}
+\renewcommand{\thewlquestion}{Q\arabic{wlquestion}}
+\renewcommand{\thewltask}{T\arabic{wltask}}
+\renewcommand{\thewlmenu}{M\arabic{wlmenu}}
+\renewcommand{\thewllesson}{L\arabic{wllesson}}
+
+\makeatletter
+
+% ---------------------------------------------------------------- status tags
+\newcommand{\wl@badge}[2]{%
+  {\fboxsep=1.6pt\relax
+   \colorbox{#1!10}{\textcolor{#1}{\scriptsize\sffamily\bfseries\MakeUppercase{#2}}}}}
+
+\@namedef{wl@st@open}{\wl@badge{wlGrey}{open}}
+\@namedef{wl@st@progress}{\wl@badge{wlT}{in progress}}
+\@namedef{wl@st@partial}{\wl@badge{wlL}{partially done}}
+\@namedef{wl@st@done}{\wl@badge{wlM}{done}}
+
+\newcommand{\wl@status}[1]{%
+  \@ifundefined{wl@st@#1}{%
+    \PackageWarning{wishlist}{Unknown status `#1'; use open/progress/partial/done}%
+    \wl@badge{wlGrey}{#1}%
+  }{\@nameuse{wl@st@#1}}}
+
+% ------------------------------------------------------------------ item head
+% #1 color  #2 printed number  #3 title  #4 trailing material, emitted
+% verbatim. Callers supply their own leading space; #4 is NOT tested for
+% emptiness here, because a caller that passes conditional material would then
+% nest \else/\fi inside the test and break the parse.
+\newcommand{\wl@head}[4]{%
+  \par\addvspace{8\p@}%
+  % Ragged: item titles are short and bold, and justifying them produces
+  % stretched word spacing and hyphenated titles whenever they wrap.
+  \begingroup\raggedright
+  \noindent
+  \textcolor{#1}{\sffamily\bfseries #2}\hspace{5\p@}%
+  {\sffamily\bfseries\boldmath #3}%
+  #4%
+  \par\endgroup
+  \addvspace{2\p@}%
+  \begingroup
+  \leftskip=12\p@\relax
+  \noindent\ignorespaces}
+
+\newcommand{\wl@foot}{\par\endgroup\addvspace{4\p@}}
+
+% ------------------------------------------------------------- impact tagging
+% Which analyses does this item bear on? e.g. [\mW, \as] or [all analyses].
+\newcommand{\wl@impact}[1]{%
+  {\fboxsep=1.6pt\relax
+   \colorbox{wlGrey!8}{\textcolor{wlGrey}{\scriptsize\sffamily #1}}}}
+
+% ---------------------------------------------------------------- environments
+% \begin{wish}[impact]{key}{title}
+%   \analysislimit{...} \implementationlimit{...}
+% \end{wish}
+%
+% The two limits are the schema agreed for wishlist items:
+%   analysis limit       -- why we care, and how much. "What could I do with
+%                           this tomorrow?" Which analyses does it bound?
+%   implementation limit -- why we do not already have it.
+%
+% Both are expected on every wish. An item with no analysis limit is a project
+% looking for a motivation; one with no implementation limit is already done.
+% An empty limit renders as a visible gap rather than a dangling label. This is
+% deliberate: the gaps are information (nobody in the room knew), and a gap you
+% can see on the page gets filled, whereas a TODO in a comment does not.
+\newcommand{\wl@nogap}{\textcolor{wlGrey}{\itshape not recorded}}
+\newcommand{\analysislimit}[1]{%
+  \par\addvspace{2\p@}%
+  \noindent{\itshape Analysis limit:}\hspace{3\p@}\notblank{#1}{#1}{\wl@nogap}\par}
+\newcommand{\implementationlimit}[1]{%
+  \par\addvspace{1\p@}%
+  \noindent{\itshape Implementation limit:}\hspace{3\p@}\notblank{#1}{#1}{\wl@nogap}\par}
+
+\newenvironment{wish}[3][]{%
+  \refstepcounter{wlwish}\label{w:#2}%
+  % Resolve the optional impact tag BEFORE calling \wl@head, so that no
+  % conditional reaches its argument list.
+  \def\wl@trail{}%
+  \notblank{#1}{\def\wl@trail{\hspace{5\p@}\wl@impact{#1}}}{}%
+  \wl@head{wlW}{\thewlwish}{#3}{\wl@trail}%
+}{\wl@foot}
+
+% \begin{question}{key}{title} ... \end{question}
+\newenvironment{question}[2]{%
+  \refstepcounter{wlquestion}\label{q:#1}%
+  \wl@head{wlQ}{\thewlquestion}{#2}{}%
+}{\wl@foot}
+
+% \begin{task}[status]{key}{title} ... \end{task}   (status defaults to open)
+\newenvironment{task}[3][open]{%
+  \refstepcounter{wltask}\label{t:#2}%
+  \wl@head{wlT}{\thewltask}{#3}{\hspace{5\p@}\wl@status{#1}}%
+}{\wl@foot}
+
+% \begin{menu}{key}{title} ... \end{menu}
+\newenvironment{menu}[2]{%
+  \refstepcounter{wlmenu}\label{m:#1}%
+  \wl@head{wlM}{\thewlmenu}{#2}{}%
+}{\wl@foot}
+
+% \begin{lesson}{key}{title} ... \end{lesson}
+\newenvironment{lesson}[2]{%
+  \refstepcounter{wllesson}\label{l:#1}%
+  \wl@head{wlL}{\thewllesson}{#2}{}%
+}{\wl@foot}
+
+\makeatother
+
+% ------------------------------------------------------------------ shorthands
+\newcommand{\wref}[1]{\hyperref[w:#1]{\ref*{w:#1}}}
+\newcommand{\qref}[1]{\hyperref[q:#1]{\ref*{q:#1}}}
+\newcommand{\tref}[1]{\hyperref[t:#1]{\ref*{t:#1}}}
+\newcommand{\mref}[1]{\hyperref[m:#1]{\ref*{m:#1}}}
+\newcommand{\lref}[1]{\hyperref[l:#1]{\ref*{l:#1}}}
+
+\endinput

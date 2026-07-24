@@ -1,0 +1,119 @@
+\section{The PDF wishlist}
+\label{sec:pdf-wishlist}
+
+This section is handed off to an editor team, to be written up from the
+relevant working-session material gathered on \workshopagenda.
+
+\begin{internal}
+\textbf{AI-generated draft --- not reviewed, not binding.} The material below
+was captured from the session notes as a possible starting point. The editor
+is free to discard it entirely or to build on it. It is stripped from the
+source at arXiv submission.
+
+% TODO(section owner): PDF-side volunteer needed. This list was developed in the
+% PDF working session and appears in both the theory and the experimental
+% summary talks in the same two-column form, so it is well-attested. It is
+% reproduced here essentially as agreed, and the job of the section owner is to
+% attach an analysis limit and an implementation limit to each row.
+
+The PDF working session produced a wishlist in two directions: items requested
+\emph{of} the PDF-set collaborations, and items requested \emph{of} the
+experiments. Both summary talks reported the list in the same form, reproduced
+in Table~\ref{tab:pdf-wishlist}.
+
+The two-directional structure is worth preserving rather than flattening. Most
+entries pair: a request to the PDF fitters has a counterpart request to the
+experiments that would make it possible.
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.46\textwidth}p{0.46\textwidth}@{}}
+\toprule
+\textbf{To the PDF-set collaborations} & \textbf{To the experiments} \\
+\midrule
+Reduced dataset, and the same set from all collaborations, with a nominal
+parametrization
+  & A list of datasets for a ``minimal'' input PDF set \\
+Feedback to the experiments on shape and normalization systematics: additive
+versus multiplicative treatment
+  & Check of shape and normalization uncertainties \\
+A list of datasets to be revisited or reconsidered
+  & Cross-correlations between measurements \\
+A list of problematic datasets, unified across collaborations
+  & Investigation of the identified issues on the experimental side \\
+The impact of resummation in the $V$ $\pT$ distribution
+  & Information on pre-fit and profiled PDFs \\
+The theory uncertainty carried by default PDF sets
+  & Unfolded distributions \\
+\bottomrule
+\end{tabular}
+\caption{The PDF wishlist as developed in the working session and reported in
+both summary talks. Entries are requests, not requirements, and are recorded
+here without prioritization.
+\label{tab:pdf-wishlist}}
+\end{table}
+
+\subsection{Notes on individual entries}
+
+% TODO(section owner): every entry below needs its analysis limit and
+% implementation limit. Where the working session gave a reason, it is recorded;
+% where it did not, the TODO is the honest state.
+
+\begin{wish}[all analyses]{minimal-pdf-set}{A reduced dataset, and the same set from all collaborations}
+  \analysislimit{A common reduced input set is the prerequisite for comparing
+    PDF sets on a like-for-like basis, and for the two-step profiling of
+    \mref{profiling-approach}. Without it, differences between sets confound
+    data selection, methodology, and parametrization.}
+  \implementationlimit{Requires agreement across CT, MSHT, and NNPDF on both the
+    dataset and a nominal parametrization, and a corresponding list of datasets
+    from the experimental side.}
+\end{wish}
+
+\begin{wish}[all analyses]{additive-vs-multiplicative}{Feedback on shape and normalization systematics}
+  \analysislimit{The additive-versus-multiplicative treatment of normalization
+    systematics affects the fit result. The experiments are in a position to say
+    which treatment matches how the systematic was actually derived; at present
+    the fitters choose.}
+  \implementationlimit{% TODO(section owner).
+  }
+\end{wish}
+
+\begin{wish}[all analyses]{problematic-datasets}{A unified list of problematic datasets}
+  \analysislimit{Each collaboration has an internal sense of which datasets are
+    troublesome. That knowledge is not shared, so the same problems are
+    rediscovered independently, and analyses downstream cannot know which inputs
+    are contentious.}
+  \implementationlimit{Unifying such a list across collaborations means
+    publishing a judgement about other people's measurements, which is
+    precisely the kind of item that has stalled before.}
+\end{wish}
+
+\begin{wish}[$\as$, $\mW$]{resummation-in-pdf-fits}{The impact of resummation in the $V$ $\pT$ distribution on PDF fits}
+  \analysislimit{The $V$ $\pT$ distribution is entering PDF fits, and is
+    simultaneously the observable from which $\as$ and $\mW$ are extracted. If
+    the resummation treatment inside the fit differs from that in the
+    extraction, the resulting correlation is not trackable.}
+  \implementationlimit{Resummed predictions are not available in grid form ---
+    see \wref{qt-resummation-grids}.}
+\end{wish}
+
+\begin{wish}[all analyses]{th-unc-in-pdf-sets}{The theory uncertainty carried by default PDF sets}
+  \analysislimit{Default PDF sets carry a theory uncertainty from their own
+    perturbative baseline. It is not propagated by analyses that use them, and
+    is not generally documented.}
+  \implementationlimit{% TODO(section owner).
+  }
+\end{wish}
+
+\begin{wish}[all analyses]{prefit-profiled-pdfs}{Information on pre-fit and profiled PDFs from the experiments}
+  \analysislimit{Without knowing what an analysis did to the PDFs before and
+    during its fit, a downstream user cannot combine it with anything, and the
+    PDF fitters cannot tell whether the measurement is usable as an input
+    (\lref{pdf-input-vs-extraction}).}
+  \implementationlimit{% TODO(section owner): is this a technical gap or a
+    % reporting-convention gap? The distinction matters for how it gets fixed.
+  }
+\end{wish}
+\end{internal}

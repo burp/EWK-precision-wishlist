@@ -1,0 +1,95 @@
+\section{Glossary}
+\label{sec:glossary}
+
+% Audience: starting PhD student. Each entry provides plain-language orientation
+% for how the concept enters the precision Drell--Yan program, pointing to primary
+% literature for complete mathematical definitions.
+
+Glossary entries provide plain-language orientation for the precision Drell--Yan
+program, linking technical terms to their role in the argument.
+
+\begin{description}
+
+\item[Angular coefficients $\Ai$] The eight frame-dependent dimensionless
+  coefficients $A_0$--$A_7$ parametrizing the decay lepton angular distribution
+  in the di-lepton rest frame (such as the Collins--Soper frame) up to spherical
+  harmonics of degree $L=2$. The parity-even coefficients $A_0, A_1, A_2$ and
+  parity-odd coefficients $A_3, A_4$ dominate the unpolarized cross section: $A_0$--$A_2$
+  encode boson polarization and directly impact $m_W$ extractions, while $A_4$,
+  from the vector--axial coupling interference, governs $\sin^2\theta_{\mathrm{eff}}$
+  and the forward--backward asymmetry. $A_3$ shares the parity-odd classification
+  but is a smaller azimuthal term, more relevant as a probe of the gluon PDF in
+  $W$ production. The coefficients $A_5, A_6, A_7$ vanish at $\order{\as}$
+  and only receive small absorptive loop contributions at $\order{\as^2}$. At
+  $\order{\as}$ in collinear QCD, the spin-1/2 nature of quarks implies the Lam--Tung
+  relation ($A_0 = A_2$), whose violation at $\order{\as^2}$ and beyond probes
+  higher-order QCD dynamics and nonperturbative transverse-momentum effects.
+
+\item[$\bstar$ prescription] A regularization scheme that caps the impact
+  parameter $\bT$ at a maximum value $b_{\mathrm{max}}$, preventing the scale
+  $\mu_{b^*} \sim 1/b_*$ from reaching $\Lambda_{\mathrm{QCD}}$ and hitting the
+  QCD Landau pole. This keeps perturbative resummation well-defined while
+  isolating nonperturbative large-$\bT$ effects into a separate model factor
+  (Section~\ref{sec:unc:np}).
+
+\item[Collins--Soper (CS) kernel] The rapidity anomalous dimension governing how
+  TMD distributions evolve in rapidity scale $\zeta$. Universal (independent of
+  quark flavor, longitudinal momentum fraction $x$, hadron target, and spin), it
+  is the natural candidate for the fully correlated piece of a $Z$-to-$W$
+  uncertainty model (Section~\ref{sec:unc:transport}), though the bulk of the
+  nonperturbative TMD modeling still has to be transported separately.
+  Calculable perturbatively at small $\bT$, its nonperturbative large-$\bT$
+  behavior is constrained empirically or via lattice QCD (Section~\ref{sec:unc:np}).
+
+\item[Dressed / bare / Born lepton] Three conventions defining final-state leptons
+  relative to QED final-state radiation (FSR)~\cite{Dittmaier:2001ay}: before
+  radiation (Born), directly observed without photon recombination (bare), or
+  recombined with nearby FSR photons within a cone $\Delta R$ (dressed). While
+  dressed leptons provide infrared- and collinear-safe fiducial cross sections,
+  extracting angular coefficients $A_i$ and $\sin^2\theta_{\mathrm{eff}}$ requires a
+  Born-projected definition to calculate exact electroweak corrections
+  (Section~\ref{sec:preservation}).
+
+\item[Jacobian edge] The sharp peak and shoulder in the single-lepton $\pT$
+  (near $m_W/2$) or transverse mass $\mT$ (near $m_W$) spectrum, arising from
+  the transformation Jacobian
+  $\mathrm{d}\cos\theta^*/\mathrm{d}\pT$~\cite{Smith:1983aa}.
+  The peak carries the primary kinematic sensitivity to $m_W$.
+
+
+\item[Nonperturbative (NP) parameters] Parameters of a hadronic model, fitted
+  to data or computed (for instance on the lattice), specifying the TMD
+  structure in the large-$\bT$ regime where perturbation theory breaks down.
+  Although evaluated in impact-parameter ($\bT$) space, they govern the
+  low-$\qT$ spectrum.
+
+\item[Theory nuisance parameter (TNP)] A parameter representing an uncalculated
+  higher-order term in a perturbative prediction, profiled in fits analogously
+  to experimental systematic uncertainties; extending the construction to
+  nonperturbative modeling uncertainties is ongoing work
+  (Section~\ref{sec:unc:standard}).
+
+\item[TMD] Transverse-momentum-dependent parton distribution function. The
+  generalization of a collinear PDF that retains the intrinsic transverse
+  momentum of the initial-state parton, with rapidity evolution governed by the
+  Collins--Soper kernel.
+
+\item[Transport ($Z \to W$)] The transfer of nonperturbative parameters and
+  modeling constraints calibrated on high-statistics $Z$-boson data to $W$-boson
+  predictions (Section~\ref{sec:unc:transport}), historically the standard
+  approach and a primary theoretical uncertainty for $m_W$ because the transfer
+  cannot be validated directly on data. The most recent CMS measurement
+  departs from this pattern: its nominal fit constrains the nonperturbative
+  model directly from $W$ data, using a joint fit with $Z$ only as a
+  cross-check~\cite{CMS:2024lrd}.
+
+\item[Hadronic recoil $\uT$] The vector sum of transverse energy from all
+  reconstructed particles in the event excluding the decay leptons. It serves as
+  the experimental estimator of the boson $\pT$ and enters the $W$-boson
+  transverse mass calculation (Section~\ref{sec:w-mass}).
+
+\end{description}
+
+% TODO(section owner): missing entries that a newcomer will want -- rapidity
+% divergence / zeta prescription, resummation order counting (NkLL and why the
+% labels do not fix the scheme), Sudakov, MPI/underlying event, intrinsic kT.

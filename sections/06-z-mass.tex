@@ -1,0 +1,133 @@
+\section{The $Z$ boson mass and width}
+\label{sec:z-mass}
+
+This section is handed off to an editor team, to be written up from the
+relevant working-session material gathered on \workshopagenda.
+
+\begin{internal}
+\textbf{AI-generated draft --- not reviewed, not binding.} The material below
+was captured from the session notes as a possible starting point. The editor
+is free to discard it entirely or to build on it. It is stripped from the
+source at arXiv submission.
+
+% TODO(section owner): experimental volunteer needed, ideally someone who was in
+% the mZ working session. Material here is from that session's notes and the
+% experimental summary.
+%
+% NOTE: the raw session notes attribute hesitations about a specific approach to
+% a named individual during a named person's talk. That attribution is NOT
+% reproduced here and must not be reintroduced. The physics point it concerned
+% is recorded below as Q\ref{q:jpsi-z-joint-fit}, unattributed.
+
+\begin{lesson}{mz-is-momentum-scale}{The $\mZ$ measurement is a momentum-scale measurement}
+  As reported in the experimental summary: it is all about the lepton (muon)
+  momentum scale. Lepton momentum resolution and theory uncertainties are much
+  less important by comparison. This is what makes $\mZ$ a different kind of
+  problem from $\mW$, and what makes it the calibration anchor for the rest of
+  the program.
+\end{lesson}
+
+\begin{question}{mz-extrapolation}{How can the momentum scale be properly extrapolated?}
+  The scale is calibrated where the calibration candles are, and needed where
+  the measurement is. The extrapolation between them was raised as the central
+  open question of the $\mZ$ session, and it recurs for $\mW$
+  (Section~\ref{sec:w-mass}).
+\end{question}
+
+\begin{question}{mz-supports-mw}{How can the $\mZ$ program best support $\mW$ and the weak mixing angle?}
+  Recorded from the session as an organizing question: $\mZ$ is not primarily
+  interesting as a rediscovery of a LEP-anchored number, but as the calibration
+  that the other measurements inherit.
+\end{question}
+
+\subsection{Simulation and QED}
+
+Samples for $Z$ (and $W$) are generated with
+\code{POWHEG}\,+\,\code{MiNNLO}\,+\,\code{Photos++}: NNLO for QCD, ISR from
+\code{Pythia}, FSR from \code{Photos++}. Open questions recorded from the
+session concern what accuracy each of these actually delivers:
+
+\begin{question}{qed-accuracy-labels}{At what accuracy do the QED components actually operate?}
+  ISR from \code{Pythia}: QED LL? FSR from \code{Photos++}: QED LL, or NLO? The
+  session recorded these as questions rather than as known properties of the
+  setup.
+\end{question}
+
+\begin{question}{fsr-hadronic-resonances}{FSR for hadronic resonances}
+  Three cross-checks were proposed: compare against a reweighted pre-FSR
+  $m_{\ell\ell}$ using an analytic folding kernel; compare against a YFS
+  implementation; and look into the LHCb $B$-hadron mass measurements.
+\end{question}
+
+\begin{question}{matched-nlo-ew-mc}{Is a matched NLO EW Monte Carlo needed, as opposed to virtual EW only?}
+  Related: is something with higher-order EW/QED needed, and which is more
+  accurate in the lineshape? It was noted in the session that QED FSR is
+  needed for the lineshape.
+\end{question}
+
+\subsection{Momentum-scale calibration}
+
+\begin{question}{jpsi-z-joint-fit}{Is fitting $J/\psi$ and $Z$ together to extract momentum-scale correction parameters justified, given the $\pT$ difference?}
+  This was raised as an open question in the session and not settled.
+  Sub-questions recorded alongside it:
+  \begin{itemize}
+    \item the effect of $\eta$--$\phi$ dependence on misalignment;
+    \item whether to add more channels, for different or additional kinematics
+          and a more robust extraction;
+    \item if a channel is not included in the fit, validation is needed --- or a
+          corresponding inflation in case of non-closure;
+    \item the effect of muon versus pion versus kaon energy loss, potentially
+          cross-validated through consistency between channels.
+  \end{itemize}
+  See also the final-state-radiation sufficiency question recorded in
+  Section~\ref{sec:unc:qed}.
+\end{question}
+
+\begin{question}{resolution-modeling}{How important is precise resolution modeling?}
+  Recorded with the observation that local biases in the $B$-field, alignment,
+  and material produce unexpected $\pT$ dependencies.
+\end{question}
+
+\begin{question}{parameterized-model-removal}{What is missing to remove the need for a parameterized model beyond module-level corrections?}
+  Candidates raised: a better $B$-field description; a global material model;
+  additional channels. Related questions recorded: the need and importance of
+  disentangling the tracker length scale from the $B$-field, and whether
+  non-Gaussian effects are needed in track fits beyond the existing G4e-based
+  track fit.
+\end{question}
+
+\begin{wish}[$\mZ$, $\mW$]{global-material-model}{A global material model for track calibration}
+  \analysislimit{Local biases in material and alignment produce $\pT$
+    dependencies that are currently absorbed by a parameterized model.}
+  \implementationlimit{% TODO(section owner): this was a hackathon topic --
+    % record what was actually built during the week.
+  }
+\end{wish}
+
+\begin{wish}[$\mZ$]{hadronic-resonance-masses}{Better measurements of the hadronic resonance masses}
+  \analysislimit{The resonances are the calibration candles; their masses bound
+    what the calibration can achieve.}
+  \implementationlimit{% TODO(section owner).
+  }
+\end{wish}
+
+\begin{task}[open]{veep-fsr-validation}{Check the muon-spectrometer setup for VEEP for FSR validation}
+  Recorded from the session: check whether the VEEP data could be relevant for
+  validating FSR for $J/\psi$.
+  % TODO(section owner): expand -- this note is terse in the source and needs
+  % someone who knows what was meant.
+\end{task}
+
+\subsection{The $Z$ width}
+
+\begin{itemize}
+  \item $\Gamma_Z$ is measured via the ratio of $Z \to$ neutrinos to $Z \to$
+        charged leptons.
+  \item Jet energy scale and resolution uncertainties play a key role --- a
+        different systematic profile from the mass measurement.
+\end{itemize}
+
+% TODO(section owner): the width got much less discussion than the mass. Either
+% expand from the talks, or say plainly that it was not discussed in depth --
+% that is itself information for a future edition.
+\end{internal}

@@ -1,0 +1,104 @@
+\section{Presentation and preservation of experimental results}
+\label{sec:preservation}
+
+This section is handed off to an editor team, to be written up from the
+relevant working-session material gathered on \workshopagenda.
+
+\begin{internal}
+\textbf{AI-generated draft --- not reviewed, not binding.} The material below
+was captured from the session notes as a possible starting point. The editor
+is free to discard it entirely or to build on it. It is stripped from the
+source at arXiv submission.
+
+% TODO(section owner): experimental volunteer. Sources: the dedicated common-topic
+% session notes, the experimental summary, and the working session on leptonic
+% truth definitions and unfolding.
+%
+% This section is arguably the most durable content in the report: it is about
+% what gets published and therefore what survives. It deserves a good owner.
+
+\subsection{Topics}
+
+The common-topic session recorded the following as the questions to be settled:
+
+\begin{itemize}
+  \item to unfold or not to unfold: detector-level fits versus extraction from
+        unfolded distributions;
+  \item common data formats for likelihoods, covariance matrices, and the rest
+        of the output of detector-level fits;
+  \item post-fit profiled PDFs from individual measurements;
+  \item a common implementation of theory models, uncertainties, and fitters for
+        the interpretation of unfolded cross sections;
+  \item fiducial versus full phase space;
+  \item optimal variables and optimal space;
+  \item separation of experimental uncertainties into sources (statistical,
+        various systematics), at minimum roughly.
+\end{itemize}
+
+\subsection{What the experiments should provide to theorists}
+
+Recorded from the session as the current answers:
+
+\begin{itemize}
+  \item for now, the experiments provide the linearized likelihood including the
+        correlation matrix;
+  \item correlation and decorrelation schemes (referred to in the session as
+        ``1, 2, 3''), covering both experimental and theoretical aspects;
+        % TODO(section owner): the "1, 2, 3" shorthand is meaningless outside
+        % the room. Either explain the three schemes or drop the reference.
+  \item backgrounds should be subtracted, showing the amount of subtraction, in
+        particular for $W \to \tau\nu$ and $Z \to \ell\ell$;
+  \item no regularization is needed while unfolding.
+\end{itemize}
+
+\begin{lesson}{no-regularization-unfolding}{Avoid regularization when unfolding; provide the response matrix instead}
+  The working session evaluated regularized unfolding against providing the raw
+  detector response (folding) matrix. The conclusion recorded: avoid
+  regularization during unfolding, and provide the response matrix directly
+  where necessary. The reasoning given was the avoidance of singular covariance
+  matrices and numerical instabilities, with a historical Belle measurement
+  cited as the cautionary example.
+  % TODO(section owner): cite the Belle measurement, or drop the reference --
+  % an unsourced cautionary tale about someone else's measurement is exactly
+  % what this report should not carry.
+\end{lesson}
+
+\begin{menu}{unfold-or-not}{Detector-level fits versus extraction from unfolded distributions}
+  % TODO(section owner): this is the headline question of the session and it
+  % deserves a proper menu entry: the options, and the known consequences of
+  % each, without a preference. Currently a placeholder.
+\end{menu}
+
+\subsection{Lepton truth definitions}
+
+A working session was devoted to ``born'', ``bare'', and ``dressed'' lepton
+definitions for $W$ and $Z$ analyses.
+
+\begin{lesson}{born-projected-needed}{Bare and dressed definitions are sub-optimal for the angular coefficients}
+  The consensus recorded from the session was strong: presenting angular
+  coefficients tied to bare or dressed leptons is physically sub-optimal, and a
+  robust \emph{born-projected} lepton definition is required.
+
+  The motivation given is that a theoretically consistent born-projected
+  definition is what allows exact $\order{\alpha}$ electroweak corrections to
+  $A_{FB}$ and to the angular coefficients to be calculated. This bears directly
+  on the mixing angle (\qref{mixing-angle-afb-lepton-def}).
+\end{lesson}
+
+\begin{task}[open]{born-projected-definition}{Study the definition of ``proper'' born-projected leptons}
+  Evaluate the differences with respect to the naive \code{PHOTOS}
+  history-based prescription currently in use.
+  \emph{Deliverable:} a definition, and the size of the difference against
+  current practice.
+\end{task}
+
+\begin{wish}[all analyses]{common-data-format}{A common data format for likelihoods and covariances}
+  \analysislimit{Combination is bounded by what the inputs make available
+    (Section~\ref{sec:combination}); a paper-documentation-only result has to be
+    emulated before it can be combined.}
+  \implementationlimit{% TODO(section owner): is anything blocking this beyond
+    % agreement? If not, say so -- an item blocked only on agreement is a
+    % different kind of item.
+  }
+\end{wish}
+\end{internal}

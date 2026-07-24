@@ -1,0 +1,260 @@
+\section{The theory wishlist: consolidation and integration}
+\label{sec:theory-wishlist}
+
+% This section carries the framing for the whole report. The two-kind split
+% (what is missing vs how it reaches an analysis) is what distinguishes this
+% document from the Les Houches wishlist: that document owns the "what".
+
+\begin{internal}
+\textbf{AI-generated draft --- not reviewed, not binding.} The material below
+was captured from the session notes as a possible starting point. The editor
+is free to discard it entirely or to build on it. It is stripped from the
+source at arXiv submission.
+
+\subsection{Two kinds of wishlist items}
+
+Wishlist items in this field are usually of two kinds. The first kind
+concerns calculations that do not exist yet: missing higher orders, mixed
+QCD$\times$EW corrections, or quark-mass effects. Such items are collected
+in the Les Houches precision wishlist~\cite{Huss:2025nlt} and we do not
+repeat them here. The second kind concerns calculations that exist but are
+difficult to use in an analysis in practice. The relevant topics are code
+delivery, public interpolation grids, readiness for high-performance
+computing, standardized uncertainties, benchmarks, and documented settings
+and reproducibility. This report concentrates on the second kind.
+
+For Drell--Yan production, the QCD corrections listed in the Les Houches
+table for vector-boson production are essentially complete, but several of
+the completed entries are annotated with usability caveats, for example as
+very CPU-intensive or as not yet usable in global PDF analyses.
+
+In the theory overview, the past two decades of the program were divided
+into a phase of NNLO predictions with scale-variation uncertainties, from
+roughly 2007 to 2022, and a phase of N$^3$LO predictions together with
+matched PDF sets and cut design, from 2022 on. In the current phase, more
+precision is expected from consolidating and integrating the existing
+calculations than from the next perturbative order. For most of the
+observables discussed at the workshop the required perturbative ingredients
+exist or are within reach, but they cannot currently be combined into a
+single prediction with a coherent uncertainty at a computational cost that
+an analysis can afford. This was not presented as an argument against
+higher-order calculations, but as an assessment of where the marginal
+effort currently pays off, and the working sessions on integration were
+planned accordingly.
+
+%\subsection{The matrix}
+%\label{sec:wishlist:matrix}
+%
+%The theory sessions proposed one organizing deliverable: a matrix that maps
+%every Drell--Yan observable to its best available prediction, together with
+%the code that provides it, the cost of obtaining a result, and the limits
+%within which the prediction is valid. The cost column covers CPU time,
+%wall-clock time, and also the human time that is needed to reach a working
+%setup. The validity column records the boundaries beyond which a code still
+%produces plausible-looking numbers that are no longer correct. A prediction
+%that fails with an obvious symptom, for example unstable numerics, gets
+%fixed. A prediction that is used outside its region of validity keeps
+%producing plausible numbers, and no uncertainty is assigned to them. Both
+%types of information are usually not part of the tables that the community
+%produces, although they decide whether an analysis can use an entry in
+%practice.
+%
+%The rows of the matrix correspond to a single cross section at increasing
+%levels of exclusivity, from the inclusive rate through rapidity and
+%fiducial distributions to $V+\mathrm{jet}$ production. A first version of
+%such a table is started in Section~\ref{sec:software}.% TODO: remove if Sec.~12 is dropped
+
+\subsection{Delivering the calculations}
+
+The first ask is the $\order{\as^3}$ contribution to the Drell--Yan
+spectrum at small and medium transverse momentum, or equivalently NNLO
+$V+\mathrm{jet}$ production in that region. Its non-singular part, the
+fixed-order remainder after the resummed terms are subtracted, limits the
+description of the spectrum in the region that carries the $\mW$ and $\as$
+sensitivity, and it has no usable uncertainty estimate today, as discussed
+in Section~\ref{sec:unc:nlp}.
+
+\begin{wish}[$\as$, $\mW$]{as3-usable}{A usable $\order{\as^3}$ Drell--Yan prediction}
+  \analysislimit{The $\order{\as^3}$ non-singular contribution limits the
+    description at small and medium $\pT$ and has no usable uncertainty
+    estimate (Section~\ref{sec:unc:nlp}). \emph{Usable} means: differential
+    in the angular coefficients, smoothly parametrized in $\qT$, and with
+    explicit $\as$ and PDF dependence.}
+  \implementationlimit{Fiducial N$^3$LO-class runs were reported to be
+    computationally very expensive, close to intractable at the required
+    precision, and the numerical cutoff checks behind them have so far been
+    done by hand. In the $\as$ session it was observed that the term only
+    needs to be computed once, since its $\as$ dependence is explicit and
+    PDF effects are negligible compared to the $\as$ and $\as^2$ terms
+    (Section~\ref{sec:alphas}). Recent work on workflow managers may help
+    here.}
+\end{wish}
+
+The second ask is the integration of QCD and electroweak corrections into a
+single prediction, which every analysis needs. At present the corrections
+are combined by hand and per analysis, in ways that are not documented and
+cannot be reused. In the summary of the electroweak session the physics
+itself was assessed as in principle available, with the pole approximation
+judged more than sufficient in the region of interest, and delivery and
+integration were identified as the bottleneck. Two recurring difficulties
+were recorded: obtaining working NLO electroweak corrections in the first
+place, and the combination of final-state radiation with the remainder of
+the electroweak correction. Why these steps remain difficult was not
+recorded at the workshop.
+
+\begin{wish}[all analyses]{qcd-ew-integration}{QCD and electroweak corrections in one prediction: codes to libraries}
+  \analysislimit{Every analysis needs QCD and electroweak corrections
+    together, in one prediction with one uncertainty. Today the corrections
+    are combined by hand and per analysis, in ways that are not documented
+    and cannot be reused.}
+  \implementationlimit{The predictions are currently implemented in
+    monolithic programs. Turning them into libraries that can be combined
+    requires substantial and skilled work that is largely uncredited
+    (Section~\ref{sec:wishlist:credit}).}
+\end{wish}
+
+\subsection{Reaching the fits}
+
+Theory improvements mostly reach an analysis through reweighting, where the
+Monte Carlo sample serves as a base and corrections are applied on top of
+it towards a higher-order target. This procedure was considered sound in
+the discussion, because different Monte Carlo generators corrected to the
+same target are expected to retain only small residual differences. The
+practical limitations come from the mechanics of the reweighting itself.
+Binned reweighting imposes its binning on everything downstream, while
+smooth reweighting, for example through polynomial interpolation, would
+not, but requires hooks that the generators do not generally provide.
+
+Fits need more direct access to predictions than reweighting can give. For
+fixed-order predictions this access is provided by interpolation grids,
+which made them usable inside PDF fits. For resummed predictions no
+equivalent exists, which is one reason why resummation is largely absent
+from global fits.
+
+\begin{wish}[$\as$, PDFs]{qt-resummation-grids}{Resummed predictions have no grid form}
+  \analysislimit{Interpolation grids made fixed-order predictions usable in
+    PDF fits, but resummed predictions have no grid form. Fits that use the
+    resummed region, for example a combined $\as$ and PDF determination
+    from $\pT^Z$, therefore cannot use the best available predictions
+    directly.}
+  \implementationlimit{The fixed-order parts are the bottleneck and would
+    have to be gridded first, after which resummation can be run on top.
+    For $V+\mathrm{jet}$ at NNLO no public differential grids were known at
+    the workshop, so that the $\pT^Z$ spectrum currently enters PDF fits
+    through $K$-factors.}
+\end{wish}
+
+A further ask concerns the direction in which the fits are heading. In the
+discussions, a simultaneous extraction of $\as$, $\mZ$, and $\mW$ was named
+as the ideal endpoint, since only a joint fit propagates the shared theory
+dependences coherently, and assembling even a single self-consistent set of
+predictions is already laborious today. Fits of this dimension require
+gradients: without them, simultaneous fits of $\as$, PDFs, theory nuisance
+parameters (Section~\ref{sec:unc:standard}), and nonperturbative parameters
+remain restricted in dimension, or become so slow that the systematic
+studies that are asked for throughout this report are discouraged.
+Retrofitting automatic differentiation onto an existing resummation code is
+a large undertaking, and demanding a rewrite from scratch is not realistic.
+Which parts of a code can be made differentiable incrementally, and which
+of them matter most, is an open question that was taken up in the $\as$
+session (Section~\ref{sec:alphas}).
+
+The same delivery question appears again for the nonperturbative inputs
+themselves. An extracted set of transverse-momentum-dependent (TMD)
+distributions absorbs the perturbative baseline of the fit that produced
+it, that is, the regularization prescription, the treatment of the charm
+and bottom thresholds, the perturbative order, and whether the fit included
+the fixed-order and matching pieces at all. Whether one framework can
+consistently use the extractions of another framework is an open question,
+and two concrete gaps were recorded in the session: the sensitivity of
+extracted TMDs to the threshold treatment has not been studied, and the
+consistency of fitting at one order and using the result at another is
+unknown. Three asks came out of this discussion, in increasing ambition:
+refits that include the fixed-order and matching pieces, to measure how
+much of them the fitted parameters absorb; a repository of covariance
+constraints on the parameters of the empirical nonperturbative models,
+which could be used as rough pre-fit constraints across frameworks; and a
+separation of data and fitting methodology from theory input, in the way
+that collinear PDF fitting already works. Existing TMD tools deliver
+finished extractions, but the fitting-side separation does not exist yet,
+and it was acknowledged to be harder for TMDs because the definition of the
+extracted object is tied to the calculation that extracts it. The
+nonperturbative physics itself is discussed in Section~\ref{sec:unc:np}.
+
+\subsection{What remains uncalculated}
+
+Two items of the first kind, calculations that are missing, came up in the
+workshop's own discussions and are recorded here. All others are collected
+in the Les Houches wishlist.
+
+The first item concerns finite quark-mass effects, which enter directly in
+the fit region: the scales that the TMD fits run through pass the charm and
+bottom thresholds between roughly 1 and 4~GeV (Section~\ref{sec:unc:np}).
+Estimating these effects by varying the thresholds was described as giving
+at best a lower limit on the uncertainty. The assessment in the $\as$
+session was that it is an open question what can be done at all. A first
+handle that was proposed there, a ratio of predictions with and without
+quark masses, is recorded in Section~\ref{sec:alphas}.
+
+The second item concerns the angular coefficients, which enter every
+analysis through the fiducial cuts and whose behavior at subleading power
+is not controlled. The power-suppressed terms carry the same logarithms as
+the leading ones and are not resummed, so that their series at small $\pT$
+converges no better than the leading one. How much their overall
+suppression matters was itself debated (Section~\ref{sec:unc:ai}).
+
+One further ask does not fall cleanly into either kind. Theory nuisance
+parameters for the non-singular term, and for fixed order in general, were
+asked for repeatedly. Their construction and their current standing are
+discussed in Section~\ref{sec:unc:standard}.
+
+\subsection{Benchmarks, and what they can deliver}
+
+Consolidation work has paid off before. In 2021, four fixed-order codes
+that compute the same NNLO Drell--Yan cross section disagreed by up to
+about five percent, as large as the NNLO correction
+itself~\cite{Alekhin:2021xcu}. By 2024 the same codes agreed at the
+per-mille level~\cite{Alekhin:2024mrq}, although no new loop calculations
+had become available in between. The improvement came from consolidation
+work: linear power corrections were restored in the slicing method, which
+recovers the physics below its numerical cutoff, a bin-wise cutoff
+extrapolation was introduced, and runcards were published. As the scope of
+the next benchmark the workshop identified what analyses actually use,
+namely N$^3$LO QCD, electroweak and mixed corrections, and resummation,
+with the uncertainty treatment and the delivery formats in scope from the
+start.
+
+%Whether such exercises should deliver more than the comparison itself is
+%unresolved. A reference envelope of uncertainties for each region of the
+%spectrum was part of the $\pT^Z$ benchmarking exercise's early plans and
+%remains one candidate deliverable. 
+
+\subsection{Credit, staffing, and the feedback loop}
+\label{sec:wishlist:credit}
+
+Several kinds of work are asked for in this section: turning codes into
+libraries, building grids, making predictions differentiable, writing
+documentation, and running benchmarks. All of it is substantial and skilled,
+but it is largely invisible in the metrics by which the people who would do
+it are evaluated.
+Several of the asks above have been on informal lists for years, and they
+are not hard to specify. In the theory summary, proper credit and
+recognition were named as a requirement for this work to happen.
+
+Partial answers were recorded in the sessions. Assistance from AI tools was
+reported to lower the labor cost of exactly this kind of work, while still
+leaving substantial human effort in place. Pairing an analyst with a
+theorist was raised as a staffing pattern, and a short feedback loop
+between theory and experiment was called essential. Writing the asks down
+in this report, with named beneficiaries and stated costs, is a further
+partial answer.
+
+Three further topics appear in the session notes but received no discussion
+time: issues with the MiNNLO scheme for NNLO-accurate event generation,
+cell resampling (a Monte Carlo post-processing technique) for $Z$
+production at N$^3$LO, and practical software issues in experimental
+workflows. We record them here as raised. Data-format standardization was
+raised in the same notes and is discussed in
+Section~\ref{sec:preservation}.
+
+\end{internal}

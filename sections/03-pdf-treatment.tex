@@ -1,0 +1,87 @@
+\section{PDF treatment and profiling}
+\label{sec:pdf-treatment}
+
+This section is handed off to an editor team, to be written up from the
+relevant working-session material gathered on \workshopagenda.
+
+\begin{internal}
+\textbf{AI-generated draft --- not reviewed, not binding.} The material below
+was captured from the session notes as a possible starting point. The editor
+is free to discard it entirely or to build on it. It is stripped from the
+source at arXiv submission.
+
+% TODO(section owner): needs a volunteer from the PDF side. The material here is
+% from the theory summary session and the reduced-dataset working session; it
+% needs checking by someone who does global fits.
+%
+% Register: report what was said, at workshop level. The reader is a colleague
+% who did not attend, or a participant reading this in three years.
+
+PDFs were identified across the workshop as a dominant source of uncertainty for
+the electroweak precision program, and as the limiting systematic for at least
+one measurement: the projected Run~2 $+$ Run~3 sensitivity to
+$\sin^2\theta_{\text{eff}}$ was reported as completely PDF-systematic limited
+(Section~\ref{sec:mixing-angle}).
+
+\subsection{The blurring of input and extraction}
+
+\begin{lesson}{pdf-input-vs-extraction}{The line between PDF-input and PDF-extraction measurements is blurring}
+  The same measurements increasingly serve two roles: as inputs to global PDF
+  fits, and as the data from which some other parameter of interest is
+  extracted. Historically these were distinct sets. They are no longer, and the
+  bookkeeping that keeps the two roles separate has not kept pace.
+\end{lesson}
+
+\subsection{Profiling}
+
+\begin{menu}{profiling-approach}{How to constrain PDFs with a measurement}
+  Three approaches were discussed, with the following properties as reported:
+  \begin{itemize}
+    \item \textbf{Naive $T=1$ profiling.} Strongly discouraged in the theory
+          summary session: it is incorrect from the point of view of a global
+          fit, and is ``correct'' only under a custom interpretation of
+          ``correct''.
+    \item \textbf{Two-step profiling.} Presented as a correct PDF constraint
+          from the global-fit point of view.
+    \item \textbf{Dedicated ``minimal'' PDF sets.} See
+          Section~\ref{sec:pdf-wishlist} --- this is a wishlist item directed at
+          the PDF-set collaborations rather than a technique an analysis can
+          apply today.
+  \end{itemize}
+\end{menu}
+
+\begin{wish}[all analyses]{reduce-tolerances}{Reduce the need for tolerances in global fits}
+  \analysislimit{Tolerances are what make a global-fit uncertainty difficult to
+    interpret and to correlate with anything else. Reducing the need for them
+    would make PDF uncertainties composable with the theory uncertainties of
+    Section~\ref{sec:theory-uncertainties}.}
+  \implementationlimit{% TODO(section owner): this is the crux and needs someone
+    % who does global fits to state honestly why tolerances are still needed.
+  }
+\end{wish}
+
+\subsection{Reduced PDF inputs}
+
+% TODO(section owner): from the reduced-dataset working session. The PDF4LHC21
+% benchmark is the reference point; that history needs writing up properly by
+% someone who was involved in it.
+
+A working session was devoted to a reduced dataset for PDF fits, taking the
+benchmark established for the PDF4LHC21 exercise as its reference point.
+% TODO(core): cite PDF4LHC21.
+
+Specific points recorded from that session and the associated notes:
+
+\begin{itemize}
+  \item correlated magnetic-field uncertainty in the input measurements;
+  \item whether to use individual measurements instead of NMC ratios --- an
+        issue was noted here but not resolved;
+  \item comparing the same dataset against three different PDF sets.
+\end{itemize}
+
+\begin{question}{reduced-set-adequacy}{Is a reduced-dataset PDF set adequate for precision electroweak extractions?}
+  A reduced set is easier to reason about, to reproduce, and to correlate. What
+  it costs in constraint, and whether that cost is acceptable for the
+  measurements of Sections~\ref{sec:z-mass}--\ref{sec:alphas}, was not settled.
+\end{question}
+\end{internal}

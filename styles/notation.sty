@@ -1,0 +1,54 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/notation}[2026/07/15 v0.1 Shared notation for the DY wishlist]
+
+% One home for shared notation, so that the sections stay consistent and
+% nobody has to edit main.tex to add a macro. Add here, not in your section.
+%
+% The class is scrartcl; we load amsmath (in main.tex) but not amssymb. If you
+% need a symbol amsmath lacks, add the package here, not in main.tex.
+
+% ------------------------------------------------------------------ kinematics
+\newcommand{\pT}{p_T}
+\newcommand{\qT}{q_T}
+\newcommand{\ptZ}{p_T^Z}
+\newcommand{\ptW}{p_T^W}
+\newcommand{\mT}{m_T}
+\newcommand{\uT}{u_T}
+\newcommand{\kT}{k_T}
+\newcommand{\bT}{b_T}
+\newcommand{\bstar}{b_*}
+
+% -------------------------------------------------------------------- masses &c
+\newcommand{\mW}{m_W}
+\newcommand{\mZ}{m_Z}
+\newcommand{\as}{\alpha_s}
+\newcommand{\asmZ}{\alpha_s(m_Z)}
+\newcommand{\LQCD}{\Lambda_{\mathrm{QCD}}}
+\newcommand{\nf}{n_f}
+
+% ------------------------------------------------------------------- formalism
+\newcommand{\CS}{\text{CS}}
+\newcommand{\gK}{g_K}
+\newcommand{\Ai}{A_i}
+\newcommand{\NLP}{\mathrm{NLP}}
+\newcommand{\LL}{\mathrm{LL}}
+\newcommand{\NLL}{\mathrm{NLL}}
+\newcommand{\NNLL}{\mathrm{N^2LL}}
+\newcommand{\NNNLL}{\mathrm{N^3LL}}
+\newcommand{\NNNNLL}{\mathrm{N^4LL}}
+\newcommand{\LO}{\mathrm{LO}}
+\newcommand{\NLO}{\mathrm{NLO}}
+\newcommand{\NNLO}{\mathrm{NNLO}}
+\newcommand{\order}[1]{\mathcal{O}(#1)}
+
+% ------------------------------------------------------------------ code names
+% Codes are typeset in sans throughout, and are never ranked or endorsed.
+\newcommand{\code}[1]{\textsf{#1}}
+
+% ------------------------------------------------------------- workshop pointer
+% Single agenda link shared by the handed-off section placeholders. Set the URL
+% once here and every placeholder picks it up.
+\newcommand{\workshopagendaurl}{https://indico.fnal.gov/event/73955/}
+\newcommand{\workshopagenda}{\href{\workshopagendaurl}{the workshop agenda}}
+
+\endinput

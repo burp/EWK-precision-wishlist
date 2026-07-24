@@ -1,0 +1,56 @@
+\section{Cross-cutting methodological lessons}
+\label{sec:lessons}
+
+% TODO(section owner): these are stated as lessons, i.e. as shared
+% understanding, NOT as rules. If a sentence here could be read as "you must",
+% rewrite it. The distinction is what keeps this document publishable.
+
+% De-duplication pass (2026-07-17): the reasoning behind most lessons formerly
+% collected here lives in its home section (notes/anchors/00-theme-map.md).
+% Outside its home a theme gets one sentence plus a cross-reference (STYLE.md).
+% Section owner: build this section from genuinely cross-cutting material and
+% do not re-explain the homes; the starter kit records what was trimmed.
+
+This section records understanding that the field has acquired, largely through
+experience, and that is not written down in any one place. These are lessons,
+not rules: they describe how the problem behaves, and they leave every
+consequent decision to the analyzer. Where the reasoning behind a lesson
+belongs to another section, one sentence and a reference are given here.
+
+Several of these lessons run through
+Section~\ref{sec:theory-uncertainties}. Correlating theory uncertainties
+between analyses does not require using the same program, but it does require
+that the underlying uncertainty source is defined independently of the
+program that implements it (Section~\ref{sec:unc:standard}). Theory nuisance
+parameters can carry such correlations at small $\pT$ because the logarithmic
+structure of every contribution is predictable there, which a scale
+variation, as a property of a calculation rather than of the physics, cannot
+supply (Section~\ref{sec:unc:standard}). Scale variation assigns the
+non-singular term no uncertainty at small $\qT$, where it is switched off,
+so an uncertainty budget that looks well behaved there is an artifact of the
+method (Section~\ref{sec:unc:nlp}). At the precision now targeted, data
+cannot validate the theory model, which together with
+\lref{transport-unvalidatable} forces the uncertainty structure to be
+established a priori (Section~\ref{sec:unc:transport}). An
+under-parametrized nonperturbative model produces artificially small
+uncertainties, so the functional form of the model is itself an uncertainty
+source that no parameter covariance substitutes for
+(Section~\ref{sec:unc:transport}). And a TMD set used on top of an
+inconsistent perturbative baseline buys precision at the expense of
+accuracy, so the perturbative order label alone is not sufficient metadata
+(\tref{tmd-baseline-dependence}).
+
+\begin{lesson}{simultaneous-extraction}{The conceptual ideal is a simultaneous extraction}
+  Treating the correlations consistently points toward extracting
+  $(\as, \mZ, \mW)$ together with the nonperturbative parameters, rather than
+  fixing some inputs and tuning theory on the same data that is then used to
+  measure (Section~\ref{sec:unc:transport}).
+
+  To preempt a natural objection: this is a statement about correlation
+  bookkeeping, \emph{not} a proposal that the LHC re-measure $\mZ$. The $Z$ mass
+  remains anchored by LEP and serves as the momentum-scale reference; the $Z$
+  peak calibrates the detector and that calibration is transferred to the $W$.
+  The point is only that fixing inputs and tuning on the same data hides
+  correlations that a simultaneous treatment would expose. Even a partial move
+  in this direction changes the bookkeeping.
+\end{lesson}

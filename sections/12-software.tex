@@ -1,0 +1,96 @@
+\section{Software and tools snapshot}
+\label{sec:software}
+
+This section is intended as a snapshot of the available tools: a matrix of which
+capabilities each Drell--Yan code implements, self-reported by that code's
+authors and typeset as returned. It would record capability and status only ---
+never quality and never a ranking --- so that a ``---'' means \emph{not
+implemented} rather than \emph{worse}, and so that each row ages legibly against
+its own date and version.
+
+Whether it appears in the final report is left open. It depends on the code
+authors returning their rows in time, and on whether such a snapshot is better
+carried in the report or in a companion resource that can be updated between
+editions without waiting for a new version of this document. If the rows are not
+collected, the section is dropped rather than filled in on the authors' behalf.
+
+\begin{internal}
+\textbf{Draft scaffolding --- not reader-facing.} Retained for whoever builds
+the snapshot. Stripped from the source at arXiv submission.
+
+% OPTIONAL: if this section is dropped, remove the \input line in main.tex and
+% update the cross-references to sec:software in 01-scope.tex,
+% 02-theory-wishlist.tex, and 14-living.tex.
+
+The workflow that makes this section safe to publish: each code's authors are
+sent the column schema, they return their row, and it is typeset verbatim; an
+unreturned row is marked ``not returned'', never guessed. The schema below must
+be \emph{frozen} before it is circulated, or rows arrive against different
+columns. Three properties are deliberate:
+
+\begin{itemize}
+  \item \textbf{Self-reported.} Each row is provided by the authors of the code
+        in question and typeset as given. Where a row was not returned, this is
+        stated rather than filled in by us.
+  \item \textbf{Capability-only.} Entries record what is implemented and its
+        status. There are no quality judgements and no rankings. A ``---''
+        means \emph{not implemented}; it does not mean worse, and for many
+        physics goals it does not mean anything at all.
+  \item \textbf{Dated and versioned.} Every row carries a code version and a
+        date. This table is expected to age, and is built so that it ages
+        legibly rather than misleadingly.
+\end{itemize}
+
+The comparison this table does \emph{not} support is ``which code is best''.
+That question is not well-posed without an analysis attached to it, and this
+report does not attach one.
+
+\textbf{Capability matrix.}
+% TODO(core): the column schema below is the thing to circulate to code authors.
+% Freeze it BEFORE sending, or we will receive rows against different schemas.
+% Consider splitting into two tables (perturbative / nonperturbative+modeling)
+% if it will not fit the page.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Code & Formalism & Resum.\ order & Matching & TMD-NP model & TNP support \\
+\midrule
+\code{RadISH}      & TODO & TODO & TODO & TODO & TODO \\
+\code{SCETlib}     & TODO & TODO & TODO & TODO & TODO \\
+\code{DYTurbo}     & TODO & TODO & TODO & TODO & TODO \\
+\code{CuTe-MCFM}   & TODO & TODO & TODO & TODO & TODO \\
+\code{ResBos}      & TODO & TODO & TODO & TODO & TODO \\
+\code{Artemide}    & TODO & TODO & TODO & TODO & TODO \\
+\code{NangaParbat} & TODO & TODO & TODO & TODO & TODO \\
+\code{MiNNLO$_{\mathrm{PS}}$} & TODO & TODO & TODO & TODO & TODO \\
+\code{Geneva}      & TODO & TODO & TODO & TODO & TODO \\
+\code{Pythia8}     & TODO & TODO & TODO & TODO & TODO \\
+\bottomrule
+\end{tabular}
+\caption{Capability snapshot, self-reported by the code authors.
+% TODO: version + date columns; see text. Add EW/QED, public availability,
+% and reweighting columns -- likely as a second table.
+\label{tab:software}}
+\end{table}
+
+% TODO(section owner): second table for the data and interface layer --
+% LHAPDF, TMDlib/NPDF, xFitter -- whose columns are necessarily different.
+
+\textbf{The interface layer.}
+Separate from the calculations themselves is the layer that delivers and refits
+their nonperturbative input. The distinction that emerged as useful is between:
+
+\begin{itemize}
+  \item \textbf{delivery} of finished extractions --- the \code{LHAPDF} model,
+        which \code{TMDlib} and \code{NPDF} follow; and
+  \item \textbf{refitting}, separating data, methodology, and parametrization
+        from the calculation --- the \code{xFitter} model, which has no
+        counterpart for TMDs.
+\end{itemize}
+
+The gap between these two, and the repository of covariance constraints as the
+achievable intermediate, are recorded in Section~\ref{sec:theory-wishlist}.
+\end{internal}
